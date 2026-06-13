@@ -1,26 +1,124 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Zurfy Athletic Glass — color tokens */
+  --color-surface: #0a0a0a;
+  --color-surface-dim: #131313;
+  --color-container-lowest: #0e0e0e;
+  --color-container-low: #161616;
+  --color-container: #1c1c1c;
+  --color-container-high: #242424;
+  --color-container-highest: #2e2e2e;
+  --color-on-surface: #e5e2e1;
+  --color-muted: #9ba39b;
+  --color-muted-dim: #6b736b;
+
+  --color-primary: #acf4a4;
+  --color-on-primary: #003909;
+  --color-primary-dim: #91d78a;
+  --color-lime: #ccff00;
+  --color-lime-dim: #abd600;
+  --color-on-lime: #1a2100;
+
+  --font-display: var(--font-jakarta), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(204, 255, 0, 0.25);
+  color: #ffffff;
+}
+
+/* ---------- Utility layers ---------- */
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.glass {
+  background: rgba(20, 20, 20, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.hairline {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.hairline-strong {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.glow-lime {
+  box-shadow:
+    0 0 0 1px rgba(204, 255, 0, 0.25),
+    0 8px 40px -8px rgba(204, 255, 0, 0.35);
+}
+
+.glow-lime-soft {
+  box-shadow: 0 0 80px -20px rgba(204, 255, 0, 0.18);
+}
+
+.text-gradient-lime {
+  background: linear-gradient(100deg, #ccff00 0%, #acf4a4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-radial-stadium {
+  background:
+    radial-gradient(ellipse 80% 55% at 70% 8%, rgba(172, 244, 164, 0.07), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 20% 90%, rgba(204, 255, 0, 0.04), transparent 65%);
+}
+
+.bg-grid-faint {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 75%);
+}
+
+/* Floating device animation */
+@keyframes float-device {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(-0.5deg); }
+}
+
+.animate-float {
+  animation: float-device 7s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-pulse-dot {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
