@@ -1,18 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 const links = [
-  { href: "#journey", label: "How It Works" },
-  { href: "#features", label: "Product" },
-  { href: "#vision", label: "Our Story" },
-  { href: "#owners", label: "For Owners" },
-  { href: "#roadmap", label: "Roadmap" },
+  { href: "/#journey", label: "How It Works" },
+  { href: "/#features", label: "Product" },
+  { href: "/#vision", label: "Our Story" },
+  { href: "/#owners", label: "For Owners" },
+  { href: "/#roadmap", label: "Roadmap" },
 ];
 
 function Logo() {
   return (
-    <a href="#top" className="flex items-center gap-2.5">
+    <Link href="/#top" className="flex items-center gap-2.5">
       <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-lime">
         <svg className="h-5 w-5 text-black" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" />
@@ -22,7 +23,7 @@ function Logo() {
       <span className="font-display text-lg font-extrabold tracking-tight text-white">
         PitchPerfect <span className="text-lime">BD</span>
       </span>
-    </a>
+    </Link>
   );
 }
 
@@ -48,23 +49,23 @@ export function Navbar() {
 
         <div className="hidden items-center gap-8 lg:flex">
           {links.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className="text-sm font-medium text-white/65 transition-colors hover:text-white"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </div>
 
         <div className="hidden lg:block">
-          <a
-            href="#waitlist"
+          <Link
+            href="/#waitlist"
             className="inline-flex items-center rounded-full bg-lime px-6 py-2.5 font-display text-sm font-bold text-on-lime transition-all hover:brightness-110 glow-lime"
           >
             Join Waitlist
-          </a>
+          </Link>
         </div>
 
         {/* Mobile toggle */}
@@ -89,22 +90,22 @@ export function Navbar() {
         <div className="glass border-t border-white/[0.06] px-5 pb-6 pt-2 lg:hidden">
           <div className="flex flex-col gap-1">
             {links.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
                 className="rounded-xl px-3 py-3 text-base font-medium text-white/75 hover:bg-white/[0.05] hover:text-white"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
-            <a
-              href="#waitlist"
+            <Link
+              href="/#waitlist"
               onClick={() => setOpen(false)}
               className="mt-3 rounded-full bg-lime px-6 py-3.5 text-center font-display text-base font-bold text-on-lime"
             >
               Join Waitlist
-            </a>
+            </Link>
           </div>
         </div>
       )}

@@ -1,26 +1,28 @@
+import Link from "next/link";
+
 const columns = [
   {
     title: "Platform",
     links: [
-      { label: "How It Works", href: "#journey" },
-      { label: "Product", href: "#features" },
-      { label: "For Owners", href: "#owners" },
-      { label: "Roadmap", href: "#roadmap" },
+      { label: "How It Works", href: "/#journey" },
+      { label: "Product", href: "/#features" },
+      { label: "For Owners", href: "/#owners" },
+      { label: "Roadmap", href: "/#roadmap" },
     ],
   },
   {
     title: "Company",
     links: [
-      { label: "Our Story", href: "#vision" },
-      { label: "Join Waitlist", href: "#waitlist" },
+      { label: "Our Story", href: "/#vision" },
+      { label: "Join Waitlist", href: "/#waitlist" },
       { label: "Contact", href: "mailto:hello@pitchperfect.com.bd" },
     ],
   },
   {
     title: "Legal",
     links: [
-      { label: "Privacy Policy", href: "#" },
-      { label: "Terms of Service", href: "#" },
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Terms of Service", href: "/terms" },
     ],
   },
 ];
@@ -31,7 +33,7 @@ export function Footer() {
       <div className="mx-auto max-w-[1280px] px-5 pb-10 pt-20 lg:px-10">
         <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <a href="#top" className="flex items-center gap-2.5">
+            <Link href="/#top" className="flex items-center gap-2.5">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-lime">
                 <svg className="h-5 w-5 text-black" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" />
@@ -41,7 +43,7 @@ export function Footer() {
               <span className="font-display text-lg font-extrabold tracking-tight text-white">
                 PitchPerfect <span className="text-lime">BD</span>
               </span>
-            </a>
+            </Link>
             <p className="mt-5 max-w-xs text-[15px] leading-7 text-muted">
               Digitizing the athletic pulse of Bangladesh. One booking at a time.
             </p>
@@ -56,9 +58,15 @@ export function Footer() {
               <ul className="mt-5 flex flex-col gap-3.5">
                 {col.links.map((link) => (
                   <li key={link.label}>
-                    <a href={link.href} className="text-[15px] text-muted transition-colors hover:text-white">
-                      {link.label}
-                    </a>
+                    {link.href.startsWith("/") ? (
+                      <Link href={link.href} className="text-[15px] text-muted transition-colors hover:text-white">
+                        {link.label}
+                      </Link>
+                    ) : (
+                      <a href={link.href} className="text-[15px] text-muted transition-colors hover:text-white">
+                        {link.label}
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>
