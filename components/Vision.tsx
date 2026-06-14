@@ -51,7 +51,7 @@ export function Vision() {
           <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
             <Badge tone="sage">Founder&apos;s Vision</Badge>
             <h2 className="mt-6 font-display text-4xl font-extrabold tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
-              Why we are building PitchPerfect BD
+              Why we are building Eturf
             </h2>
           </div>
         </Reveal>
@@ -61,18 +61,18 @@ export function Vision() {
             <blockquote className="text-center font-display text-2xl font-semibold leading-[1.45] tracking-[-0.01em] text-on-surface sm:text-3xl sm:leading-[1.4]">
               <span className="text-primary">“</span>
               Indoor sports are growing fast across Bangladesh — but booking a venue still means
-              phone calls, Facebook pages, and messaging apps. We&apos;re building PitchPerfect BD
+              phone calls, Facebook pages, and messaging apps. We&apos;re building Eturf
               because sports shouldn&apos;t have a barrier to entry. In a rapidly urbanizing
               landscape, every athlete deserves a digital key to the city&apos;s playgrounds.
               <span className="text-primary">”</span>
             </blockquote>
             <figcaption className="mt-8 flex items-center justify-center gap-3">
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-lime font-display text-sm font-extrabold text-black">
-                PP
+                ET
               </span>
               <span className="text-left">
                 <span className="block text-sm font-semibold text-white">The Founding Team</span>
-                <span className="block text-xs text-muted-dim">PitchPerfect BD · Dhaka</span>
+                <span className="block text-xs text-muted-dim">Eturf · Sylhet</span>
               </span>
             </figcaption>
           </figure>

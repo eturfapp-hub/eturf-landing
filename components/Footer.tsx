@@ -15,7 +15,7 @@ const columns = [
     links: [
       { label: "Our Story", href: "/#vision" },
       { label: "Join Waitlist", href: "/#waitlist" },
-      { label: "Contact", href: "mailto:hello@pitchperfect.com.bd" },
+      { label: "Contact", href: "mailto:support@eturf.app" },
     ],
   },
   {
@@ -31,7 +31,7 @@ export function Footer() {
   return (
     <footer className="border-t border-white/[0.06]">
       <div className="mx-auto max-w-[1280px] px-5 pb-10 pt-20 lg:px-10">
-        <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr_1fr_1fr]" role="navigation" aria-label="Footer navigation">
           <div>
             <Link href="/#top" className="flex items-center gap-2.5">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-lime">
@@ -41,7 +41,7 @@ export function Footer() {
                 </svg>
               </span>
               <span className="font-display text-lg font-extrabold tracking-tight text-white">
-                PitchPerfect <span className="text-lime">BD</span>
+                E<span className="text-lime">turf</span>
               </span>
             </Link>
             <p className="mt-5 max-w-xs text-[15px] leading-7 text-muted">
@@ -76,9 +76,9 @@ export function Footer() {
 
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/[0.06] pt-8 sm:flex-row">
           <p className="text-sm text-white/35">
-            © {new Date().getFullYear()} PitchPerfect BD. Built for the modern athlete.
+            © {new Date().getFullYear()} Eturf. Built for the modern athlete.
           </p>
-          <p className="text-sm text-white/35">Dhaka, Bangladesh 🇧🇩</p>
+          <address className="text-sm text-white/35 not-italic">Sylhet, Bangladesh 🇧🇩</address>
         </div>
       </div>
     </footer>

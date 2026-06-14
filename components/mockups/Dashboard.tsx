@@ -20,7 +20,7 @@ export function DashboardMockup() {
           <svg className="h-3 w-3 text-primary" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
           </svg>
-          <span className="text-[10px] text-white/45">owners.pitchperfect.com.bd/dashboard</span>
+          <span className="text-[10px] text-white/45">owners.eturf.app/dashboard</span>
         </div>
       </div>
 
@@ -33,9 +33,8 @@ export function DashboardMockup() {
           {["Overview", "Bookings", "Revenue", "Customers", "Courts", "Settings"].map((item, i) => (
             <span
               key={item}
-              className={`rounded-lg px-2.5 py-1.5 text-[10px] font-medium ${
-                i === 0 ? "bg-primary/10 text-primary" : "text-white/45"
-              }`}
+              className={`rounded-lg px-2.5 py-1.5 text-[10px] font-medium ${i === 0 ? "bg-primary/10 text-primary" : "text-white/45"
+                }`}
             >
               {item}
             </span>
@@ -135,7 +134,7 @@ export function DashboardMockup() {
                 {[
                   { n: "Gulshan Gladiators", v: "24 bookings", c: "#acf4a4" },
                   { n: "Banani Blasters", v: "19 bookings", c: "#7dd3fc" },
-                  { n: "Dhaka North FC", v: "15 bookings", c: "#fcd34d" },
+                  { n: "Sylhet North FC", v: "15 bookings", c: "#fcd34d" },
                 ].map((cst) => (
                   <div key={cst.n} className="flex items-center gap-2">
                     <span className="flex h-5 w-5 items-center justify-center rounded-full text-[7px] font-extrabold text-black" style={{ background: cst.c }}>

@@ -8,14 +8,14 @@ const phases = [
   {
     phase: "Phase 1",
     title: "MVP Development",
-    desc: "Core booking engine and venue onboarding in the Dhaka hub.",
+    desc: "Core booking engine and venue onboarding in the Sylhet hub.",
     status: "active" as const,
     tag: "In progress",
   },
   {
     phase: "Phase 2",
     title: "Launch",
-    desc: "Public launch in Dhaka with founding venues and priority squads from the waitlist.",
+    desc: "Public launch in Sylhet with founding venues and priority squads from the waitlist.",
     status: "next" as const,
     tag: "Up next",
   },
@@ -57,9 +57,8 @@ function MilestoneDot({ status }: { status: "active" | "next" | "planned" }) {
   return (
     <span className="relative z-10 flex h-5 w-5 items-center justify-center">
       <span
-        className={`h-3 w-3 rounded-full ${
-          status === "next" ? "border-2 border-lime bg-surface" : "border-2 border-white/25 bg-surface"
-        }`}
+        className={`h-3 w-3 rounded-full ${status === "next" ? "border-2 border-lime bg-surface" : "border-2 border-white/25 bg-surface"
+          }`}
       />
     </span>
   );
@@ -104,9 +103,8 @@ export function Roadmap() {
                   </h3>
                   {p.tag && (
                     <span
-                      className={`mt-2 w-fit rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
-                        p.status === "active" ? "bg-lime/10 text-lime border border-lime/25" : "bg-white/[0.05] text-white/50 border border-white/10"
-                      }`}
+                      className={`mt-2 w-fit rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${p.status === "active" ? "bg-lime/10 text-lime border border-lime/25" : "bg-white/[0.05] text-white/50 border border-white/10"
+                        }`}
                     >
                       {p.tag}
                     </span>
@@ -135,9 +133,8 @@ export function Roadmap() {
                       </p>
                       {p.tag && (
                         <span
-                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
-                            p.status === "active" ? "bg-lime/10 text-lime border border-lime/25" : "bg-white/[0.05] text-white/50 border border-white/10"
-                          }`}
+                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${p.status === "active" ? "bg-lime/10 text-lime border border-lime/25" : "bg-white/[0.05] text-white/50 border border-white/10"
+                            }`}
                         >
                           {p.tag}
                         </span>

@@ -42,10 +42,10 @@ export function Waitlist() {
               </Badge>
               <h2 className="mt-6 font-display text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.5rem]">
                 Be among the first to experience{" "}
-                <span className="text-gradient-lime">PitchPerfect BD</span>
+                <span className="text-gradient-lime">Eturf</span>
               </h2>
               <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
-                We&apos;re onboarding venues and squads in Dhaka right now. Join the waitlist and
+                We&apos;re onboarding venues and squads in Sylhet right now. Join the waitlist and
                 help build the future of indoor sports booking in Bangladesh.
               </p>
               <ul className="mt-10 flex flex-col gap-4">
@@ -76,7 +76,7 @@ export function Waitlist() {
                   <h3 className="mt-6 font-display text-2xl font-extrabold text-white">You&apos;re on the list!</h3>
                   <p className="mt-3 max-w-sm text-[15px] leading-7 text-muted">
                     Welcome to the founding squad. We&apos;ll email you the moment beta access
-                    opens in Dhaka.
+                    opens in Sylhet.
                   </p>
                 </div>
               ) : (

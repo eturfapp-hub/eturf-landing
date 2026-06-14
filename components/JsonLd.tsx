@@ -1,0 +1,172 @@
+const BASE_URL = "https://eturf.app";
+
+/**
+ * Organization + WebSite + SoftwareApplication + FAQPage + BreadcrumbList
+ * structured data for Google rich results.
+ */
+export function JsonLd() {
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Eturf",
+    legalName: "Eturf",
+    url: BASE_URL,
+    logo: `${BASE_URL}/favicon.ico`,
+    description:
+      "The elite booking platform for indoor sports venues across Bangladesh. Find the perfect pitch, check real-time availability, and secure your slot in seconds.",
+    foundingDate: "2026",
+    foundingLocation: {
+      "@type": "Place",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Sylhet",
+        addressCountry: "BD",
+      },
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      email: "support@eturf.app",
+      contactType: "customer support",
+      availableLanguage: ["English", "Bengali"],
+    },
+    areaServed: {
+      "@type": "Country",
+      name: "Bangladesh",
+    },
+  };
+
+  const webSiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Eturf",
+    alternateName: "Eturf",
+    url: BASE_URL,
+    description:
+      "Book indoor sports venues in Bangladesh — futsal, cricket, badminton, and more. Real-time availability, secure payments, zero double bookings.",
+    publisher: {
+      "@type": "Organization",
+      name: "Eturf",
+    },
+  };
+
+  const softwareAppSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "Eturf",
+    operatingSystem: "Web, Android, iOS",
+    applicationCategory: "SportsApplication",
+    description:
+      "Indoor sports venue booking platform for Bangladesh. Discover verified pitches, check live availability, book instantly, and pay with bKash, Nagad, or cards.",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "BDT",
+      description: "Free to use for players. Venues pay a 15% platform commission.",
+    },
+    featureList: [
+      "Real-time venue availability",
+      "Instant booking confirmation",
+      "bKash, Nagad & card payments",
+      "Team management & cost splitting",
+      "Digital entry pass",
+      "Venue discovery with filters",
+      "Verified facility previews",
+    ],
+    availableOnDevice: "Mobile, Desktop",
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "How do I book an indoor sports venue on Eturf?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Browse curated, verified facilities near you with intelligent filters for sport, price, and distance. Pick your time slot from our real-time availability grid, confirm your booking with one tap, and pay securely via bKash, Nagad, or card. Show up, scan your digital pass, and play.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What payment methods does Eturf support?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Eturf supports bKash, Nagad, Visa, and Mastercard. All payments use 256-bit encryption, and no card details are stored. You receive automatic digital receipts for every booking.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Is Eturf available in my city?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Eturf is launching first in Sylhet, Bangladesh. Expansion to Chittagong and Sylhet is planned in later phases. Join our waitlist to be notified when we launch in your area.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Can venue owners list their facility on Eturf?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes! Venue owners can apply as a Founding Partner to get priority onboarding, zero setup costs, and a direct say in the product. The platform provides revenue analytics, occupancy intelligence, and an automated booking calendar.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Does Eturf prevent double bookings?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Our live availability engine syncs every court, every slot, every second. Slots are locked the moment someone confirms — zero conflicts, no double bookings, and no awkward turn-aways at the gate.",
+        },
+      },
+    ],
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: BASE_URL,
+      },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(organizationSchema),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(webSiteSchema),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(softwareAppSchema),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqSchema),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema),
+        }}
+      />
+    </>
+  );
+}

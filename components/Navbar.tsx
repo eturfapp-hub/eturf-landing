@@ -21,7 +21,7 @@ function Logo() {
         </svg>
       </span>
       <span className="font-display text-lg font-extrabold tracking-tight text-white">
-        PitchPerfect <span className="text-lime">BD</span>
+        E<span className="text-lime">turf</span>
       </span>
     </Link>
   );
@@ -44,7 +44,7 @@ export function Navbar() {
         scrolled ? "glass" : "border-b border-transparent"
       }`}
     >
-      <nav className="mx-auto flex h-[72px] max-w-[1280px] items-center justify-between px-5 lg:px-10">
+      <nav aria-label="Main navigation" className="mx-auto flex h-[72px] max-w-[1280px] items-center justify-between px-5 lg:px-10">
         <Logo />
 
         <div className="hidden items-center gap-8 lg:flex">

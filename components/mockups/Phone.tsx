@@ -108,7 +108,7 @@ export function DiscoveryScreen() {
   return (
     <>
       <StatusBar />
-      <AppHeader title="Find Your Pitch" subtitle="Dhaka · Tonight" />
+      <AppHeader title="Find Your Pitch" subtitle="Sylhet · Tonight" />
       <div className="mx-5 mb-3 flex items-center gap-2 rounded-xl bg-white/[0.06] px-3 py-2.5">
         <svg className="h-3.5 w-3.5 text-white/40" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <circle cx="7" cy="7" r="5" stroke="currentColor" strokeWidth="1.5" />
@@ -120,9 +120,8 @@ export function DiscoveryScreen() {
         {["Futsal", "Cricket", "Badminton", "Basketball"].map((sport, i) => (
           <span
             key={sport}
-            className={`whitespace-nowrap rounded-full px-3 py-1 text-[9px] font-semibold ${
-              i === 0 ? "bg-lime text-black" : "bg-white/[0.06] text-white/60"
-            }`}
+            className={`whitespace-nowrap rounded-full px-3 py-1 text-[9px] font-semibold ${i === 0 ? "bg-lime text-black" : "bg-white/[0.06] text-white/60"
+              }`}
           >
             {sport}
           </span>
@@ -155,9 +154,8 @@ export function AvailabilityScreen() {
         {["Thu 12", "Fri 13", "Sat 14", "Sun 15"].map((d, i) => (
           <div
             key={d}
-            className={`flex-1 rounded-xl py-2 text-center text-[9px] font-bold ${
-              i === 1 ? "bg-primary text-on-primary" : "bg-white/[0.05] text-white/50"
-            }`}
+            className={`flex-1 rounded-xl py-2 text-center text-[9px] font-bold ${i === 1 ? "bg-primary text-on-primary" : "bg-white/[0.05] text-white/50"
+              }`}
           >
             {d}
           </div>
@@ -171,13 +169,12 @@ export function AvailabilityScreen() {
         {slots.map((slot) => (
           <div
             key={slot.t}
-            className={`rounded-xl px-3 py-2.5 text-center ${
-              slot.s === "selected"
+            className={`rounded-xl px-3 py-2.5 text-center ${slot.s === "selected"
                 ? "bg-lime text-black"
                 : slot.s === "open"
                   ? "border border-white/10 bg-white/[0.04] text-white"
                   : "bg-white/[0.02] text-white/25 line-through"
-            }`}
+              }`}
           >
             <p className="text-[10px] font-bold">{slot.t}</p>
             <p className={`text-[8px] ${slot.s === "selected" ? "text-black/60 font-semibold" : ""}`}>
@@ -212,7 +209,7 @@ export function BookingScreen() {
           <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
             <div>
               <p className="text-[12px] font-bold text-white">Arena 71 Futsal</p>
-              <p className="text-[9px] text-white/40">Gulshan 1, Dhaka</p>
+              <p className="text-[9px] text-white/40">Gulshan 1, Sylhet</p>
             </div>
             <span className="rounded-full bg-primary/15 px-2 py-1 text-[8px] font-bold uppercase text-primary">
               Confirmed
@@ -234,7 +231,7 @@ export function BookingScreen() {
         </div>
         {/* digital pass QR */}
         <div className="mt-4 grid grid-cols-7 gap-[3px] rounded-xl bg-white p-2.5">
-          {[1,0,1,1,0,1,1, 0,1,0,1,1,0,1, 1,1,1,0,1,1,0, 1,0,0,1,0,1,1, 0,1,1,0,1,0,1, 1,1,0,1,1,1,0, 1,0,1,0,1,0,1].map((on, i) => (
+          {[1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1].map((on, i) => (
             <span key={i} className={`h-[5px] w-[5px] rounded-[1px] ${on ? "bg-black" : "bg-transparent"}`} />
           ))}
         </div>
@@ -264,9 +261,8 @@ export function PaymentScreen() {
         ].map((m) => (
           <div
             key={m.name}
-            className={`flex items-center gap-3 rounded-xl px-3 py-3 ${
-              m.active ? "border border-lime/40 bg-lime/[0.06]" : "border border-white/[0.07] bg-white/[0.03]"
-            }`}
+            className={`flex items-center gap-3 rounded-xl px-3 py-3 ${m.active ? "border border-lime/40 bg-lime/[0.06]" : "border border-white/[0.07] bg-white/[0.03]"
+              }`}
           >
             <span className="flex h-7 w-7 items-center justify-center rounded-lg text-[10px] font-extrabold text-white" style={{ background: m.color }}>
               {m.name[0]}
@@ -331,9 +327,8 @@ export function TeamScreen() {
               <p className="text-[8px] text-white/40">{m.r}</p>
             </div>
             <span
-              className={`rounded-full px-2 py-0.5 text-[8px] font-bold ${
-                m.s === "in" ? "bg-primary/15 text-primary" : "bg-amber-400/10 text-amber-300"
-              }`}
+              className={`rounded-full px-2 py-0.5 text-[8px] font-bold ${m.s === "in" ? "bg-primary/15 text-primary" : "bg-amber-400/10 text-amber-300"
+                }`}
             >
               {m.s === "in" ? "Paid ✓" : "Pending"}
             </span>

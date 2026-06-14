@@ -8,10 +8,12 @@ import { Owners } from "@/components/Owners";
 import { Roadmap } from "@/components/Roadmap";
 import { Waitlist } from "@/components/Waitlist";
 import { Footer } from "@/components/Footer";
+import { JsonLd } from "@/components/JsonLd";
 
 export default function Home() {
   return (
     <main className="relative">
+      <JsonLd />
       <Navbar />
       <Hero />
       <Journey />
@@ -20,7 +22,7 @@ export default function Home() {
       {/* CTA #2 — after the feature showcase */}
       <CTABand
         title="Ready to skip the phone calls?"
-        subtitle="Join the waitlist and be first on the pitch when we launch in Dhaka."
+        subtitle="Join the waitlist and be first on the pitch when we launch in Sylhet."
         secondaryLabel="Read Our Story"
         secondaryHref="#vision"
       />

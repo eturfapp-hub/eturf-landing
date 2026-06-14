@@ -14,14 +14,86 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "PitchPerfect BD — Book Indoor Sports Venues in Seconds",
+  metadataBase: new URL("https://eturf.app"),
+
+  title: {
+    default: "Eturf — Book Indoor Sports Venues in Bangladesh",
+    template: "%s | Eturf",
+  },
+
   description:
-    "The elite booking platform for indoor sports venues across Bangladesh. Find the perfect pitch, check real-time availability, and secure your slot in seconds. MVP in development — join the waitlist.",
+    "Book indoor sports venues across Bangladesh in seconds. Eturf offers real-time availability, instant booking, bKash & Nagad payments, team management, and verified facility previews. No more phone calls — launching in Sylhet first.",
+
+  keywords: [
+    "indoor sports booking Bangladesh",
+    "book sports venue Sylhet",
+    "futsal court booking",
+    "indoor cricket venue",
+    "badminton court booking Bangladesh",
+    "sports facility booking app",
+    "Eturf",
+    "turf booking app Bangladesh",
+    "book indoor pitch",
+    "sports venue reservation",
+    "bKash sports payment",
+    "Nagad sports booking",
+    "real-time court availability",
+    "Sylhet sports venues",
+    "indoor football booking",
+    "venue booking platform",
+    "sports court near me Bangladesh",
+    "team booking app",
+    "venue management software Bangladesh",
+    "indoor sports Sylhet",
+    "book turf online Bangladesh",
+  ],
+
+  applicationName: "Eturf",
+  creator: "Eturf",
+  publisher: "Eturf",
+  authors: [{ name: "Eturf Team", url: "https://eturf.app" }],
+  category: "Sports",
+  referrer: "origin-when-cross-origin",
+
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+
+  alternates: {
+    canonical: "/",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    nocache: false,
+    googleBot: {
+      index: true,
+      follow: true,
+      noimageindex: false,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+
   openGraph: {
-    title: "PitchPerfect BD — Book Indoor Sports Venues in Seconds",
+    title: "Eturf — Book Indoor Sports Venues in Bangladesh",
     description:
-      "Digitizing the urban sports ecosystem of Bangladesh. Built for players and venue owners.",
+      "The elite booking platform for indoor sports venues across Bangladesh. Find the perfect pitch, check real-time availability, and secure your slot in seconds. Built for players and venue owners.",
+    url: "https://eturf.app",
+    siteName: "Eturf",
+    locale: "en_US",
     type: "website",
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Eturf — Book Indoor Sports Venues in Bangladesh",
+    description:
+      "Find verified indoor sports venues, see real-time availability, and book your slot instantly. bKash, Nagad & card payments. Launching in Sylhet.",
   },
 };
 

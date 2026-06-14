@@ -4,8 +4,12 @@ import { Footer } from "@/components/Footer";
 import { LegalLayout, LegalSection } from "@/components/LegalLayout";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Eturf",
-  description: "Learn how Eturf collects, uses, and protects your information when using our sports venue booking platform.",
+  title: "Privacy Policy",
+  description:
+    "Learn how Eturf collects, uses, and protects your personal information when you use our indoor sports venue booking platform in Bangladesh.",
+  alternates: {
+    canonical: "/privacy",
+  },
 };
 
 const sections: LegalSection[] = [

@@ -62,7 +62,7 @@ export function Hero() {
               <span className="h-1 w-1 rounded-full bg-primary" /> bKash, Nagad &amp; cards
             </span>
             <span className="flex items-center gap-2">
-              <span className="h-1 w-1 rounded-full bg-primary" /> Launching in Dhaka first
+              <span className="h-1 w-1 rounded-full bg-primary" /> Launching in Sylhet first
             </span>
           </motion.div>
         </div>

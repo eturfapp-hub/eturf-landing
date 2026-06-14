@@ -4,8 +4,12 @@ import { Footer } from "@/components/Footer";
 import { LegalLayout, LegalSection } from "@/components/LegalLayout";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — Eturf",
-  description: "Read the terms and conditions for using Eturf to book indoor sports venues in Bangladesh.",
+  title: "Terms of Service",
+  description:
+    "Read the terms and conditions for using Eturf to book indoor sports venues in Bangladesh. Covers bookings, payments, cancellations, and user responsibilities.",
+  alternates: {
+    canonical: "/terms",
+  },
 };
 
 const sections: LegalSection[] = [
