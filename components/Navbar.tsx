@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 const links = [
   { href: "/#journey", label: "How It Works" },
@@ -14,14 +15,8 @@ const links = [
 function Logo() {
   return (
     <Link href="/#top" className="flex items-center gap-2.5">
-      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-lime">
-        <svg className="h-5 w-5 text-black" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" />
-          <path d="M12 3v18M3.5 9.5h17M3.5 14.5h17" stroke="currentColor" strokeWidth="1.5" opacity="0.6" />
-        </svg>
-      </span>
-      <span className="font-display text-lg font-extrabold tracking-tight text-white">
-        E<span className="text-lime">turf</span>
+      <span className="flex items-center justify-center rounded-xl">
+        <Image src="/download.svg" alt="Eturf Logo" width={140} height={140} className="h-14 sm:h-16 md:h-18 lg:h-20 w-auto object-contain" style={{ width: "auto" }} priority />
       </span>
     </Link>
   );
@@ -40,9 +35,8 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? "glass" : "border-b border-transparent"
-      }`}
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "glass" : "border-b border-transparent"
+        }`}
     >
       <nav aria-label="Main navigation" className="mx-auto flex h-[72px] max-w-[1280px] items-center justify-between px-5 lg:px-10">
         <Logo />

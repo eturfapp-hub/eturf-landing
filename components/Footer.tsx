@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 const columns = [
   {
@@ -34,14 +35,8 @@ export function Footer() {
         <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr_1fr_1fr]" role="navigation" aria-label="Footer navigation">
           <div>
             <Link href="/#top" className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-lime">
-                <svg className="h-5 w-5 text-black" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" />
-                  <path d="M12 3v18M3.5 9.5h17M3.5 14.5h17" stroke="currentColor" strokeWidth="1.5" opacity="0.6" />
-                </svg>
-              </span>
-              <span className="font-display text-lg font-extrabold tracking-tight text-white">
-                E<span className="text-lime">turf</span>
+              <span className="flex items-center justify-center rounded-xl">
+                <Image src="/download.svg" alt="Eturf Logo" width={140} height={140} className="h-10 sm:h-14 md:h-16 lg:h-20 w-auto object-contain" style={{ width: "auto" }} />
               </span>
             </Link>
             <p className="mt-5 max-w-xs text-[15px] leading-7 text-muted">
