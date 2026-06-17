@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Reveal } from "./Reveal";
 import { Badge } from "./ui";
 
@@ -67,9 +68,7 @@ export function Vision() {
               <span className="text-primary">”</span>
             </blockquote>
             <figcaption className="mt-8 flex items-center justify-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-lime font-display text-sm font-extrabold text-black">
-                ET
-              </span>
+              <Image src="/favicon/E icon.jpg" alt="Eturf Logo" width={50} height={50} className="h-10 rounded-full w-auto object-contain" style={{ width: "auto" }} />
               <span className="text-left">
                 <span className="block text-sm font-semibold text-white">The Founding Team</span>
                 <span className="block text-xs text-muted-dim">Eturf · Sylhet</span>
