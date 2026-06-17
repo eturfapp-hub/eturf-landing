@@ -36,7 +36,7 @@ export function Footer() {
           <div>
             <Link href="/#top" className="flex items-center gap-2.5">
               <span className="flex items-center justify-center rounded-xl">
-                <Image src="/download.svg" alt="Eturf Logo" width={140} height={140} className="h-10 sm:h-14 md:h-16 lg:h-20 w-auto object-contain" style={{ width: "auto" }} />
+                <Image src="/download.svg" alt="Eturf Logo" width={140} height={140} className="h-14 sm:h-14 md:h-16 lg:h-20 w-auto object-contain" style={{ width: "auto" }} />
               </span>
             </Link>
             <p className="mt-5 max-w-xs text-[15px] leading-7 text-muted">
