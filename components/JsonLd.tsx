@@ -56,7 +56,7 @@ export function JsonLd() {
     operatingSystem: "Web, Android, iOS",
     applicationCategory: "SportsApplication",
     description:
-      "Indoor sports venue booking platform for Bangladesh. Discover verified pitches, check live availability, book instantly, and pay with bKash, Nagad, or cards.",
+      "Indoor sports venue booking platform for Bangladesh. Discover verified pitches, check live availability, book instantly, and pay with bKash, Nagad, or Rocket.",
     offers: {
       "@type": "Offer",
       price: "0",
@@ -66,7 +66,7 @@ export function JsonLd() {
     featureList: [
       "Real-time venue availability",
       "Instant booking confirmation",
-      "bKash, Nagad & card payments",
+      "bKash, Nagad & Rocket payments",
       "Team management & cost splitting",
       "Digital entry pass",
       "Venue discovery with filters",
@@ -84,7 +84,7 @@ export function JsonLd() {
         name: "How do I book an indoor sports venue on Eturf?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Browse curated, verified facilities near you with intelligent filters for sport, price, and distance. Pick your time slot from our real-time availability grid, confirm your booking with one tap, and pay securely via bKash, Nagad, or card. Show up, scan your digital pass, and play.",
+          text: "Browse curated, verified facilities near you with intelligent filters for sport, price, and distance. Pick your time slot from our real-time availability grid, confirm your booking with one tap, and pay securely via bKash, Nagad, or Rocket. Show up, scan your digital pass, and play.",
         },
       },
       {
@@ -92,7 +92,7 @@ export function JsonLd() {
         name: "What payment methods does Eturf support?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Eturf supports bKash, Nagad, Visa, and Mastercard. All payments use 256-bit encryption, and no card details are stored. You receive automatic digital receipts for every booking.",
+          text: "Eturf supports bKash, Nagad & Rocket. All payments use 256-bit encryption, and no card details are stored. You receive automatic digital receipts for every booking.",
         },
       },
       {
@@ -108,7 +108,7 @@ export function JsonLd() {
         name: "Can venue owners list their facility on Eturf?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes! Venue owners can apply as a Founding Partner to get priority onboarding, zero setup costs, and a direct say in the product. The platform provides revenue analytics, occupancy intelligence, and an automated booking calendar.",
+          text: "Yes! Venue owners can apply as a Founding Partner to get priority onboarding, zero setup costs, and a direct say in the solution. The platform provides revenue analytics, occupancy intelligence, and an automated booking calendar.",
         },
       },
       {

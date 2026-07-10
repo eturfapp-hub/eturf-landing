@@ -22,7 +22,7 @@ const phases = [
   {
     phase: "Phase 3",
     title: "Online Payments",
-    desc: "Full bKash, Nagad, and card checkout with automatic receipts and refunds.",
+    desc: "Full bKash, Nagad, and Rocket checkout with automatic receipts and refunds.",
     status: "planned" as const,
   },
   {

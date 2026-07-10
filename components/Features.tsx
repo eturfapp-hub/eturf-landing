@@ -64,9 +64,9 @@ const features: Feature[] = [
     id: "payments",
     eyebrow: "Secure Payments",
     title: "Pay the way Bangladesh pays",
-    desc: "Integrated bKash, Nagad, and card payments with bank-grade encryption. Money goes through the platform — protected, receipted, and refundable by policy. Never to a random personal number again.",
+    desc: "Integrated bKash, Nagad, and rocket payments with bank-grade encryption. Money goes through the platform — protected, receipted, and refundable by policy. Never to a random personal number again.",
     points: [
-      "bKash, Nagad, Visa and Mastercard built in",
+      "bKash, Nagad & rocket built in",
       "256-bit encryption — no card details stored",
       "Automatic digital receipts for every booking",
     ],
@@ -147,7 +147,7 @@ export function Features() {
       <div className="mx-auto max-w-[1280px] px-5 py-[120px] lg:px-10">
         <Reveal>
           <SectionHeading
-            eyebrow="The Product"
+            eyebrow="The Solution"
             title="Built like the best apps you already use"
             subtitle="Every screen designed for one thing: getting you from “who's free tonight?” to a confirmed pitch — fast."
           />

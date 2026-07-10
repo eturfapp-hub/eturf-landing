@@ -6,7 +6,7 @@ import Image from "next/image";
 
 const links = [
   { href: "/#journey", label: "How It Works" },
-  { href: "/#features", label: "Product" },
+  { href: "/#features", label: "Solution" },
   { href: "/#vision", label: "Our Story" },
   { href: "/#owners", label: "For Owners" },
   { href: "/#roadmap", label: "Roadmap" },

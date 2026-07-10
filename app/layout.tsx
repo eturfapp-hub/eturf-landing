@@ -93,7 +93,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Eturf — Book Indoor Sports Venues in Bangladesh",
     description:
-      "Find verified indoor sports venues, see real-time availability, and book your slot instantly. bKash, Nagad & card payments. Launching in Sylhet.",
+      "Find verified indoor sports venues, see real-time availability, and book your slot instantly. bKash, Nagad & roket payments. Launching in Sylhet.",
   },
 };
 

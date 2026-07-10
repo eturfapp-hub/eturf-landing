@@ -33,7 +33,7 @@ export default function Home() {
       {/* CTA #3 — after the venue owner section */}
       <CTABand
         title="Own a venue? Let's fill your calendar."
-        subtitle="Founding partner venues get priority onboarding, zero setup costs, and a direct say in the product."
+        subtitle="Founding partner venues get priority onboarding, zero setup costs, and a direct say in the solution."
         primaryLabel="Apply as a Founding Partner"
         secondaryLabel="See the Roadmap"
         secondaryHref="#roadmap"

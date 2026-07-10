@@ -8,7 +8,7 @@ const benefits = [
   "Founding member badge on your profile, forever",
   "Exclusive early-access booking rates at launch venues",
   "First invites to beta testing with priority squads",
-  "Direct line to the team — your feedback shapes the product",
+  "Direct line to the team — your feedback shapes the solution",
 ];
 
 export function Waitlist() {

@@ -257,7 +257,7 @@ export function PaymentScreen() {
         {[
           { name: "bKash", tag: "Instant", active: true, color: "#e2136e" },
           { name: "Nagad", tag: "Instant", color: "#f6921e" },
-          { name: "Card · Visa / Mastercard", tag: "Secure", color: "#3b82f6" },
+          { name: "Rocket", tag: "Instant", color: "#10b981" },
         ].map((m) => (
           <div
             key={m.name}

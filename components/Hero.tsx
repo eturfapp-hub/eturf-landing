@@ -51,7 +51,7 @@ export function Hero() {
             <PrimaryButton href="#waitlist">
               Join the Waitlist <ArrowIcon />
             </PrimaryButton>
-            <GhostButton href="#features">See the Product</GhostButton>
+            <GhostButton href="#features">See the Solution</GhostButton>
           </motion.div>
 
           <motion.div {...fadeUp(0.4)} className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-muted-dim">
@@ -59,7 +59,7 @@ export function Hero() {
               <span className="h-1 w-1 rounded-full bg-primary" /> No double bookings
             </span>
             <span className="flex items-center gap-2">
-              <span className="h-1 w-1 rounded-full bg-primary" /> bKash, Nagad &amp; cards
+              <span className="h-1 w-1 rounded-full bg-primary" /> Bkash, Nagad &amp; Rocket payments
             </span>
             <span className="flex items-center gap-2">
               <span className="h-1 w-1 rounded-full bg-primary" /> Launching in Sylhet first

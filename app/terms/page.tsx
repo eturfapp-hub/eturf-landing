@@ -113,7 +113,7 @@ const sections: LegalSection[] = [
             <li>Not initiate chargebacks or disputes in bad faith</li>
           </ul>
           <p className="text-[15px] leading-7 text-muted print:text-black/80 mt-3">
-            A 15% platform fee is included in the total price shown. The remaining 85% is paid to the venue owner.
+            A 7% platform fee is included in the total price shown. The remaining 85% is paid to the venue owner.
           </p>
         </div>
 
@@ -198,7 +198,7 @@ const sections: LegalSection[] = [
         <div className="space-y-3 pt-2">
           <h3 className="font-display text-base font-semibold text-white/95 print:text-black">6.3 Platform Commission</h3>
           <p className="text-[15px] leading-7 text-muted print:text-black/80">
-            Eturf charges a 15% platform fee on each booking. The venue owner receives 85% of the booking amount. Payouts are processed according to the payout schedule in your Owner Dashboard.
+            Eturf charges a 7% platform fee on each booking. The venue owner receives 85% of the booking amount. Payouts are processed according to the payout schedule in your Owner Dashboard.
           </p>
         </div>
       </div>
