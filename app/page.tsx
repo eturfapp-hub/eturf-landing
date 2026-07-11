@@ -6,6 +6,7 @@ import { CTABand } from "@/components/CTABand";
 import { Vision } from "@/components/Vision";
 import { Owners } from "@/components/Owners";
 import { Roadmap } from "@/components/Roadmap";
+import { FAQ } from "@/components/FAQ";
 import { Waitlist } from "@/components/Waitlist";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
@@ -40,6 +41,7 @@ export default function Home() {
       />
 
       <Roadmap />
+      <FAQ />
       <Waitlist />
       <Footer />
     </main>

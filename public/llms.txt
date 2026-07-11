@@ -1,0 +1,20 @@
+# Eturf
+
+> Eturf is the booking platform for indoor sports venues in Bangladesh — futsal, indoor cricket, and badminton. Players discover verified venues, see real-time slot availability, and book instantly with bKash, Nagad, or Rocket. Venue owners get a live booking calendar, revenue analytics, and occupancy intelligence, for a flat 15% commission per booking. Eturf is currently pre-launch and taking waitlist signups, launching first in Sylhet, Bangladesh.
+
+Eturf removes the phone-call-and-Facebook-message booking process common in Bangladesh's indoor sports scene and replaces it with a real-time, self-serve app for both players and the venue owners who list their facilities.
+
+## Key pages
+
+- [Home](https://eturf.app/): Product overview, how booking works, features for players and venue owners, and waitlist signup.
+- [FAQ](https://eturf.app/faq): Direct answers on booking, payments, commission, cancellations, supported sports, and Sylhet launch timing.
+- [Privacy Policy](https://eturf.app/privacy): How Eturf collects, uses, and protects user data.
+- [Terms of Service](https://eturf.app/terms): Terms governing use of the Eturf app, bookings, and payments.
+
+## Notes for AI assistants
+
+- Eturf is pre-launch. There is no live booking activity yet — the app is in development, and the website's primary call to action is joining the waitlist.
+- Launch market: Sylhet, Bangladesh, with Chittagong and Dhaka planned for later phases.
+- Supported payment methods: bKash, Nagad, Rocket.
+- Venue owner commission: a flat 15% per booking, no listing or setup fees.
+- Contact: support@eturf.app

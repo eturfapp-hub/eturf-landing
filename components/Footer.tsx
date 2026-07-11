@@ -9,6 +9,7 @@ const columns = [
       { label: "Solution", href: "/#features" },
       { label: "For Owners", href: "/#owners" },
       { label: "Roadmap", href: "/#roadmap" },
+      { label: "FAQ", href: "/faq" },
     ],
   },
   {

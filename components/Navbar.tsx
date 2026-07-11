@@ -10,6 +10,7 @@ const links = [
   { href: "/#vision", label: "Our Story" },
   { href: "/#owners", label: "For Owners" },
   { href: "/#roadmap", label: "Roadmap" },
+  { href: "/faq", label: "FAQ" },
 ];
 
 function Logo() {

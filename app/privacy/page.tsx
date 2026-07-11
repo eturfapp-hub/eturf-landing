@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { LegalLayout, LegalSection } from "@/components/LegalLayout";
+import { BreadcrumbJsonLd, BASE_URL } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -303,6 +304,12 @@ const sections: LegalSection[] = [
 export default function PrivacyPolicy() {
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: BASE_URL },
+          { name: "Privacy Policy", url: `${BASE_URL}/privacy` },
+        ]}
+      />
       <Navbar />
       <LegalLayout 
         title="Privacy Policy"

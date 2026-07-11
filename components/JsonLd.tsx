@@ -1,4 +1,29 @@
-const BASE_URL = "https://eturf.app";
+export const BASE_URL = "https://eturf.app";
+
+/**
+ * Reusable BreadcrumbList schema for any page — pass the trail from Home
+ * down to the current page so AI crawlers and rich results can connect it
+ * to the rest of the indexed site.
+ */
+export function BreadcrumbJsonLd({ items }: { items: { name: string; url: string }[] }) {
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+    />
+  );
+}
 
 /**
  * Organization + WebSite + SoftwareApplication + FAQPage + BreadcrumbList
@@ -122,19 +147,6 @@ export function JsonLd() {
     ],
   };
 
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: BASE_URL,
-      },
-    ],
-  };
-
   return (
     <>
       <script
@@ -161,12 +173,7 @@ export function JsonLd() {
           __html: JSON.stringify(faqSchema),
         }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbSchema),
-        }}
-      />
+      <BreadcrumbJsonLd items={[{ name: "Home", url: BASE_URL }]} />
     </>
   );
 }
