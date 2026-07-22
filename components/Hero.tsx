@@ -42,7 +42,7 @@ export function Hero() {
           </motion.h1>
 
           <motion.p {...fadeUp(0.2)} className="mt-7 max-w-xl text-lg leading-8 text-muted sm:text-xl sm:leading-9">
-            The elite booking platform for high-performance venues and athletes across
+            The complete booking solution for high-performance venues and athletes across
             Bangladesh. Find the perfect pitch, see real-time availability, and secure
             your slot in seconds.
           </motion.p>

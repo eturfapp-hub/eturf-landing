@@ -5,18 +5,47 @@ import { Reveal } from "./Reveal";
 import { Badge, PulseDot } from "./ui";
 
 const benefits = [
-  "Founding member badge on your profile, forever",
-  "Exclusive early-access booking rates at launch venues",
-  "First invites to beta testing with priority squads",
+  "Founding member status & permanent profile badge",
+  "Exclusive early-access rates for our pitch booking solution",
+  "First access to instant slot reservations with priority squads",
   "Direct line to the team — your feedback shapes the solution",
 ];
 
 export function Waitlist() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    role: "player",
+    phone: "",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSubmitted(true);
+    setIsSubmitting(true);
+    setErrorMsg("");
+
+    try {
+      const res = await fetch("/api/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || "Failed to submit. Please try again.");
+      }
+
+      setSubmitted(true);
+    } catch (err: any) {
+      setErrorMsg(err.message || "Something went wrong. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -38,15 +67,15 @@ export function Waitlist() {
           <Reveal>
             <div>
               <Badge tone="lime">
-                <PulseDot /> Launching Soon
+                <PulseDot /> Launching Soon in Sylhet
               </Badge>
               <h2 className="mt-6 font-display text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.5rem]">
-                Be among the first to experience{" "}
-                <span className="text-gradient-lime">Eturf</span>
+                Be among the first to access Sylhet&apos;s premier{" "}
+                <span className="text-gradient-lime">indoor sports solution</span>
               </h2>
               <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
-                We&apos;re onboarding venues and squads in Sylhet right now. Join the waitlist and
-                help build the future of indoor sports booking in Bangladesh.
+                We&apos;re onboarding founding venues and squads in Sylhet right now. Join the waitlist and
+                get priority access to a seamless, hassle-free booking solution.
               </p>
               <ul className="mt-10 flex flex-col gap-4">
                 {benefits.map((benefit) => (
@@ -75,38 +104,71 @@ export function Waitlist() {
                   </span>
                   <h3 className="mt-6 font-display text-2xl font-extrabold text-white">You&apos;re on the list!</h3>
                   <p className="mt-3 max-w-sm text-[15px] leading-7 text-muted">
-                    Welcome to the founding squad. We&apos;ll email you the moment beta access
-                    opens in Sylhet.
+                    Welcome to the founding squad. We&apos;ve sent a confirmation email to your inbox and will notify you the moment beta access opens in Sylhet.
                   </p>
+                  <button
+                    onClick={() => {
+                      setSubmitted(false);
+                      setFormData({ name: "", email: "", role: "player", phone: "" });
+                    }}
+                    className="mt-6 text-xs text-lime underline hover:text-white transition-colors"
+                  >
+                    Register another squad member
+                  </button>
                 </div>
               ) : (
                 <>
-                  <h3 className="font-display text-xl font-bold text-white">Reserve your priority access</h3>
-                  <p className="mt-2 text-sm text-muted">Takes 20 seconds. No spam — ever.</p>
-                  <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-5">
+                  <h3 className="font-display text-xl font-bold text-white">Reserve your priority solution access</h3>
+                  <p className="mt-2 text-sm text-muted">Takes 20 seconds. Instant email confirmation.</p>
+
+                  {errorMsg && (
+                    <div className="mt-4 rounded-xl bg-red-500/10 border border-red-500/30 p-3.5 text-xs text-red-300">
+                      {errorMsg}
+                    </div>
+                  )}
+
+                  <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
                     <div>
                       <label htmlFor="wl-name" className="mb-2 block text-xs font-semibold uppercase tracking-wider text-white/50">
-                        Full name
+                        Full name *
                       </label>
                       <input
                         id="wl-name"
                         name="name"
                         type="text"
                         required
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="Your name"
                         className="w-full rounded-xl bg-container px-4 py-3.5 text-[15px] text-white placeholder:text-white/30 outline-none ring-1 ring-transparent transition focus:ring-2 focus:ring-primary/60"
                       />
                     </div>
                     <div>
                       <label htmlFor="wl-email" className="mb-2 block text-xs font-semibold uppercase tracking-wider text-white/50">
-                        Email address
+                        Email address *
                       </label>
                       <input
                         id="wl-email"
                         name="email"
                         type="email"
                         required
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="you@example.com"
+                        className="w-full rounded-xl bg-container px-4 py-3.5 text-[15px] text-white placeholder:text-white/30 outline-none ring-1 ring-transparent transition focus:ring-2 focus:ring-primary/60"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="wl-phone" className="mb-2 block text-xs font-semibold uppercase tracking-wider text-white/50">
+                        Phone / WhatsApp <span className="text-white/30 font-normal lowercase">(optional)</span>
+                      </label>
+                      <input
+                        id="wl-phone"
+                        name="phone"
+                        type="tel"
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        placeholder="+880 1700 000000"
                         className="w-full rounded-xl bg-container px-4 py-3.5 text-[15px] text-white placeholder:text-white/30 outline-none ring-1 ring-transparent transition focus:ring-2 focus:ring-primary/60"
                       />
                     </div>
@@ -117,7 +179,8 @@ export function Waitlist() {
                       <select
                         id="wl-role"
                         name="role"
-                        defaultValue="player"
+                        value={formData.role}
+                        onChange={(e) => setFormData({ ...formData, role: e.target.value })}
                         className="w-full appearance-none rounded-xl bg-container px-4 py-3.5 text-[15px] text-white outline-none ring-1 ring-transparent transition focus:ring-2 focus:ring-primary/60"
                       >
                         <option value="player">Player / Squad Leader</option>
@@ -127,9 +190,20 @@ export function Waitlist() {
                     </div>
                     <button
                       type="submit"
-                      className="mt-2 rounded-full bg-lime py-4 font-display text-base font-extrabold text-on-lime transition-all duration-300 glow-lime hover:brightness-110 hover:scale-[1.01] active:scale-[0.99]"
+                      disabled={isSubmitting}
+                      className="mt-2 flex items-center justify-center rounded-full bg-lime py-4 font-display text-base font-extrabold text-on-lime transition-all duration-300 glow-lime hover:brightness-110 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                      Get Early Access
+                      {isSubmitting ? (
+                        <span className="flex items-center gap-2">
+                          <svg className="animate-spin h-5 w-5 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                          </svg>
+                          Reserving your spot...
+                        </span>
+                      ) : (
+                        "Get Early Access to the Solution"
+                      )}
                     </button>
                     <p className="text-center text-xs text-white/35">
                       By joining you agree to receive launch updates. Unsubscribe anytime.
