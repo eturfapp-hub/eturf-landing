@@ -103,7 +103,7 @@ export async function POST(request: Request) {
     const userMailOptions = {
       from: `"Eturf Team" <${gmailUser}>`,
       to: cleanedEmail,
-      subject: `⚽ You're on the list! Welcome to the Eturf Solution`,
+      subject: `⚽ You're on the list! Welcome to the Eturf Waitlist`,
       html: `
         <div style="font-family: Arial, sans-serif; background-color: #0c100d; color: #ffffff; padding: 32px; border-radius: 16px; max-width: 600px; margin: 0 auto; border: 1px solid rgba(204,255,0,0.2);">
           <div style="text-align: center; margin-bottom: 24px;">
@@ -111,24 +111,24 @@ export async function POST(request: Request) {
             <p style="color: #a1a1aa; font-size: 14px; margin-top: 4px;">The Complete Indoor Sports Booking Solution</p>
           </div>
           
-          <h2 style="color: #ffffff; font-size: 20px;">Welcome to the Founding Squad, ${cleanedName}!</h2>
+          <h2 style="color: #ffffff; font-size: 20px;">Welcome to the Waitlist, ${cleanedName}!</h2>
           
           <p style="color: #d4d4d8; font-size: 15px; line-height: 1.6;">
             Thank you for joining the waitlist for Sylhet's premier indoor sports booking solution. We are building the ultimate seamless booking experience to eliminate phone-call headaches, double bookings, and payment delays.
           </p>
 
           <div style="background-color: rgba(204,255,0,0.08); border-left: 4px solid #ccff00; padding: 16px; margin: 24px 0; border-radius: 4px;">
-            <h4 style="color: #ccff00; margin: 0 0 8px 0; font-size: 15px;">What you get as a Founding Member:</h4>
+            <h4 style="color: #ccff00; margin: 0 0 8px 0; font-size: 15px;">What you get on the Waitlist:</h4>
             <ul style="color: #d4d4d8; font-size: 14px; margin: 0; padding-left: 20px; line-height: 1.6;">
-              <li>Founding member badge on your profile forever</li>
-              <li>Exclusive early-access rates at partner venues in Sylhet</li>
-              <li>Priority slot reservations before public opening</li>
-              <li>Direct channel to shape our upcoming features</li>
+              <li>Priority notification when launch opens in Sylhet</li>
+              <li>Exclusive early-access updates for our pitch booking solution</li>
+              <li>First access to instant slot reservations with your squad</li>
+              <li>Direct line to the team to share feedback & requests</li>
             </ul>
           </div>
 
           <p style="color: #a1a1aa; font-size: 14px; line-height: 1.6;">
-            We'll reach out directly as soon as founding beta slots open in Sylhet. Stay tuned!
+            We'll reach out directly as soon as early access slots open in Sylhet. Stay tuned!
           </p>
 
           <hr style="border: 1px solid rgba(255,255,255,0.1); margin: 24px 0;" />

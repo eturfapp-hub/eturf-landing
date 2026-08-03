@@ -69,34 +69,6 @@ export default function NotFound() {
                 Join Waitlist
               </Link>
             </div>
-
-            {/* Quick Link Navigation Box */}
-            <div className="mt-14 pt-10 border-t border-white/[0.08]">
-              <p className="text-xs font-semibold uppercase tracking-widest text-white/40 mb-6">
-                Popular Destinations
-              </p>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
-                {[
-                  { title: "How It Works", desc: "Player guide & booking", href: "/#journey" },
-                  { title: "For Owners", desc: "Venue dashboard", href: "/#owners" },
-                  { title: "FAQ", desc: "Common questions", href: "/faq" },
-                  { title: "Roadmap", desc: "Upcoming features", href: "/#roadmap" },
-                ].map((item) => (
-                  <Link
-                    key={item.title}
-                    href={item.href}
-                    className="glass hairline rounded-2xl p-4 transition-all hover:border-lime/40 hover:bg-white/[0.05] group"
-                  >
-                    <p className="font-display text-sm font-bold text-white group-hover:text-lime transition-colors">
-                      {item.title}
-                    </p>
-                    <p className="text-xs text-muted mt-1 leading-snug">
-                      {item.desc}
-                    </p>
-                  </Link>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </main>
