@@ -5,8 +5,8 @@ import { Reveal } from "./Reveal";
 import { Badge, PulseDot } from "./ui";
 
 const benefits = [
-  "Founding member status & permanent profile badge",
-  "Exclusive early-access rates for our pitch booking solution",
+  "Priority notification when launch opens in Sylhet",
+  "Exclusive early-access updates for our pitch booking solution",
   "First access to instant slot reservations with priority squads",
   "Direct line to the team — your feedback shapes the solution",
 ];
@@ -104,7 +104,7 @@ export function Waitlist() {
                   </span>
                   <h3 className="mt-6 font-display text-2xl font-extrabold text-white">You&apos;re on the list!</h3>
                   <p className="mt-3 max-w-sm text-[15px] leading-7 text-muted">
-                    Welcome to the founding squad. We&apos;ve sent a confirmation email to your inbox and will notify you the moment beta access opens in Sylhet.
+                    Welcome to the waitlist! We&apos;ve sent a confirmation email to your inbox and will notify you the moment early access opens in Sylhet.
                   </p>
                   <button
                     onClick={() => {
