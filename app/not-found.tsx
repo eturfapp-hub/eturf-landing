@@ -48,7 +48,7 @@ export default function NotFound() {
 
             {/* Subtext */}
             <p className="mt-4 text-base sm:text-lg leading-relaxed text-muted max-w-lg mx-auto">
-              Looks like this ball went straight out of play. The page you are looking for doesn't exist, was renamed, or has moved to another pitch.
+              Looks like this ball went straight out of play. The page you are looking for doesn&apos;t exist, was renamed, or has moved to another pitch.
             </p>
 
             {/* CTAs */}

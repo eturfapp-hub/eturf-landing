@@ -1,30 +1,48 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { createRateLimiter, escapeHtml, parseWaitlist } from "@/lib/waitlist";
+
+// At most 5 sign-ups per address every 10 minutes. In memory, so on a serverless host it slows abuse down rather than stopping it.
+const allow = createRateLimiter(5, 10 * 60 * 1000);
+const MAX_BODY_BYTES = 4000;
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    const { name, email, role, phone } = body;
-
-    // Validate required fields
-    if (!name || typeof name !== "string" || !name.trim()) {
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    if (!allow(ip)) {
       return NextResponse.json(
-        { success: false, message: "Please provide a valid full name." },
-        { status: 400 }
+        { success: false, message: "Too many attempts. Please try again in a few minutes." },
+        { status: 429 }
       );
     }
 
-    if (!email || typeof email !== "string" || !email.includes("@")) {
-      return NextResponse.json(
-        { success: false, message: "Please provide a valid email address." },
-        { status: 400 }
-      );
+    const raw = await request.text();
+    if (raw.length > MAX_BODY_BYTES) {
+      return NextResponse.json({ success: false, message: "That request is too large." }, { status: 413 });
+    }
+    let body: unknown;
+    try {
+      body = JSON.parse(raw);
+    } catch {
+      return NextResponse.json({ success: false, message: "Please fill in the form." }, { status: 400 });
     }
 
-    const cleanedName = name.trim();
-    const cleanedEmail = email.trim().toLowerCase();
-    const cleanedRole = role || "player";
-    const cleanedPhone = phone ? phone.trim() : "Not provided";
+    const parsed = parseWaitlist(body);
+    if (!parsed.ok) {
+      return NextResponse.json({ success: false, message: parsed.message }, { status: 400 });
+    }
+
+    const cleanedName = parsed.value.name;
+    const cleanedEmail = parsed.value.email;
+    const cleanedRole = parsed.value.role;
+    const cleanedPhone = parsed.value.phone || "Not provided";
+    // Only these go inside the HTML emails: text typed by a visitor must never become markup or a link.
+    const h = {
+      name: escapeHtml(cleanedName),
+      email: escapeHtml(cleanedEmail),
+      role: escapeHtml(cleanedRole),
+      phone: escapeHtml(cleanedPhone),
+    };
 
     const gmailUser = process.env.GMAIL_USER;
     const gmailPass = process.env.GMAIL_APP_PASSWORD;
@@ -32,18 +50,17 @@ export async function POST(request: Request) {
 
     // Check if SMTP credentials are provided
     if (!gmailUser || !gmailPass) {
-      console.warn(
-        `[Waitlist API] GMAIL_USER or GMAIL_APP_PASSWORD is not set in environment variables.`
-      );
-      console.log(
-        `[Waitlist API] Lead received: Name: ${cleanedName}, Email: ${cleanedEmail}, Role: ${cleanedRole}, Phone: ${cleanedPhone}`
-      );
-
-      // Return success for development preview so user experience is smooth
+      console.warn("[Waitlist API] GMAIL_USER or GMAIL_APP_PASSWORD is not set.");
+      if (process.env.NODE_ENV === "production") {
+        return NextResponse.json(
+          { success: false, message: "Sign-ups are temporarily unavailable. Please try again later." },
+          { status: 503 }
+        );
+      }
+      // Local development only: pretend it worked so the form can be tried without a mailbox.
       return NextResponse.json({
         success: true,
-        message:
-          "Successfully joined the waitlist! (SMTP credentials missing in .env.local, check dev server logs)",
+        message: "Successfully joined the waitlist! (mail settings missing in .env.local, nothing was sent)",
       });
     }
 
@@ -74,19 +91,19 @@ export async function POST(request: Request) {
           <table style="width: 100%; border-collapse: collapse; color: #ffffff; font-size: 15px;">
             <tr>
               <td style="padding: 8px 0; color: #a1a1aa; width: 120px;"><strong>Full Name:</strong></td>
-              <td style="padding: 8px 0; font-weight: bold;">${cleanedName}</td>
+              <td style="padding: 8px 0; font-weight: bold;">${h.name}</td>
             </tr>
             <tr>
               <td style="padding: 8px 0; color: #a1a1aa;"><strong>Email:</strong></td>
-              <td style="padding: 8px 0;"><a href="mailto:${cleanedEmail}" style="color: #ccff00;">${cleanedEmail}</a></td>
+              <td style="padding: 8px 0;"><a href="mailto:${h.email}" style="color: #ccff00;">${h.email}</a></td>
             </tr>
             <tr>
               <td style="padding: 8px 0; color: #a1a1aa;"><strong>Role:</strong></td>
-              <td style="padding: 8px 0; text-transform: capitalize;">${cleanedRole}</td>
+              <td style="padding: 8px 0; text-transform: capitalize;">${h.role}</td>
             </tr>
             <tr>
               <td style="padding: 8px 0; color: #a1a1aa;"><strong>Phone:</strong></td>
-              <td style="padding: 8px 0;">${cleanedPhone}</td>
+              <td style="padding: 8px 0;">${h.phone}</td>
             </tr>
             <tr>
               <td style="padding: 8px 0; color: #a1a1aa;"><strong>Timestamp:</strong></td>
@@ -111,7 +128,7 @@ export async function POST(request: Request) {
             <p style="color: #a1a1aa; font-size: 14px; margin-top: 4px;">The Complete Indoor Sports Booking Solution</p>
           </div>
           
-          <h2 style="color: #ffffff; font-size: 20px;">Welcome to the Waitlist, ${cleanedName}!</h2>
+          <h2 style="color: #ffffff; font-size: 20px;">Welcome to the Waitlist, ${h.name}!</h2>
           
           <p style="color: #d4d4d8; font-size: 15px; line-height: 1.6;">
             Thank you for joining the waitlist for Sylhet's premier indoor sports booking solution. We are building the ultimate seamless booking experience to eliminate phone-call headaches, double bookings, and payment delays.
@@ -156,26 +173,16 @@ export async function POST(request: Request) {
       success: true,
       message: "Priority access reserved! Welcome email sent successfully.",
     });
-  } catch (error: any) {
+  } catch (error) {
     console.error("[Waitlist API Error]:", error);
 
-    let friendlyMessage = "Failed to process waitlist request. Please try again.";
-
-    if (error?.code === "ENOTFOUND" || error?.code === "EDNS" || error?.syscall === "getaddrinfo") {
-      friendlyMessage =
-        "Network DNS lookup failed (smtp.gmail.com). Please check your internet connection or server network settings.";
-    } else if (error?.code === "EAUTH" || error?.responseCode === 535) {
-      friendlyMessage =
-        "Gmail authentication failed. Please verify GMAIL_USER and GMAIL_APP_PASSWORD in .env.local (use a 16-character App Password).";
-    } else if (error?.code === "ETIMEDOUT") {
-      friendlyMessage = "Connection to Gmail SMTP server timed out. Please try again.";
-    }
+    const friendlyMessage = "Failed to process waitlist request. Please try again.";
 
     return NextResponse.json(
       {
         success: false,
         message: friendlyMessage,
-        details: process.env.NODE_ENV === "development" ? error?.message : undefined,
+        details: process.env.NODE_ENV === "development" && error instanceof Error ? error.message : undefined,
       },
       { status: 500 }
     );

@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# eTurf landing site
 
-## Getting Started
+The public website for eTurf, an indoor turf (pitch) booking app for Sylhet, Bangladesh. One page that explains eTurf to players and
+venue owners and collects a waitlist, plus FAQ, privacy and terms pages. Built with Next.js; it keeps no database.
 
-First, run the development server:
+| Page | What it is |
+| --- | --- |
+| `/` | Home page with the waitlist form |
+| `/faq`, `/privacy`, `/terms` | Static pages |
+| `/api/waitlist` | Receives the form and emails the team (see below) |
+
+## Run it
+
+You need Node 22 or newer. Install without running dependency scripts:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci --ignore-scripts
+cp .env.example .env.local     # then edit; see "Settings"
+npm run dev                    # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Settings
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Meaning |
+| --- | --- |
+| `GMAIL_USER` | The Gmail address the site sends from |
+| `GMAIL_APP_PASSWORD` | A Gmail *app password* (16 characters), not the account password |
+| `WAITLIST_RECEIVER_EMAIL` | Optional: where sign-up alerts go (default: `GMAIL_USER`) |
+| `NEXT_PUBLIC_GA_ID` | Optional: Google Analytics measurement ID. Leave empty for no analytics |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Never commit `.env.local`. Without the two Gmail settings the form works only in development (it says nothing was sent); in production
+it answers "temporarily unavailable" instead of pretending to succeed.
 
-## Learn More
+## The waitlist form
 
-To learn more about Next.js, take a look at the following resources:
+A visitor gives a name, an email, who they are (player, owner or both) and optionally a phone number. The site then:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. checks every field (`lib/waitlist.ts`): length limits, one plain email address, known roles, a real-looking phone number;
+2. allows at most 5 sign-ups per visitor address every 10 minutes (kept in memory, so on a serverless host it slows abuse down rather than stopping it);
+3. emails the team the new lead and sends the visitor a welcome email. Everything a visitor typed is escaped before it goes into an email, so it can never become a link or markup;
+4. writes the lead to the server log. **The log is where a lead survives if the email fails**, so keep your host's logs.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Nothing is stored in a database. Export leads from the team inbox or the logs.
 
-## Deploy on Vercel
+## Checks
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run lint       # ESLint
+npx tsc --noEmit   # TypeScript
+npm test           # waitlist rules (node)
+npm audit --omit=dev
+npm run build      # production build
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The same checks run on every push (`.github/workflows/checks.yml`), and `.github/workflows/payload-guard.yml` runs `scripts/check-hidden-payload.cjs`.
+
+## Things to know
+
+- **Install without scripts.** A malware incident in December 2026 spread through project files and install scripts. Always use `--ignore-scripts`, never run code from an old clone, and keep the payload guard (`git config core.hooksPath .githooks` turns on the pre-commit check).
+- **The wording is not signed off.** The launch copy (Sylhet first, the features listed) still needs the founder's approval before launch.
+- **Hosting is not decided yet.** Any host that can run a Next.js server works; set the settings above in the host.

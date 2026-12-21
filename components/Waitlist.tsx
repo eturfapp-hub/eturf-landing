@@ -41,8 +41,8 @@ export function Waitlist() {
       }
 
       setSubmitted(true);
-    } catch (err: any) {
-      setErrorMsg(err.message || "Something went wrong. Please try again.");
+    } catch (err) {
+      setErrorMsg(err instanceof Error && err.message ? err.message : "Something went wrong. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
