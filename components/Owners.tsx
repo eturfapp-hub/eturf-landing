@@ -39,7 +39,7 @@ export function Owners() {
             <p className="text-lg leading-8 text-muted">
               The Command Center is a business growth platform, not just a booking tool. Manage
               bookings, track revenue analytics, and optimize your facility&apos;s occupancy in
-              real time — from any device. Founding Partners pay a flat 15% commission per
+              real time — from any device. Founding Partners pay a flat 10% commission per
               booking — no listing fees, no setup costs.
             </p>
           </div>

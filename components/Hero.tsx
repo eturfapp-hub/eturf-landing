@@ -59,7 +59,7 @@ export function Hero() {
               <span className="h-1 w-1 rounded-full bg-primary" /> No double bookings
             </span>
             <span className="flex items-center gap-2">
-              <span className="h-1 w-1 rounded-full bg-primary" /> Bkash, Nagad &amp; Rocket payments
+              <span className="h-1 w-1 rounded-full bg-primary" /> bKash &amp; Nagad payments
             </span>
             <span className="flex items-center gap-2">
               <span className="h-1 w-1 rounded-full bg-primary" /> Launching in Sylhet first

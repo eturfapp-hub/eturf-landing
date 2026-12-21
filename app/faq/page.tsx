@@ -27,7 +27,7 @@ const groups: Group[] = [
     items: [
       {
         q: "How do I book an indoor sports venue on Eturf?",
-        a: "Browse curated, verified facilities near you with intelligent filters for sport, price, and distance. Pick your time slot from our real-time availability grid, confirm your booking with one tap, and pay securely via bKash, Nagad, or Rocket. Show up, scan your digital pass, and play.",
+        a: "Browse curated, verified facilities near you with intelligent filters for sport, price, and distance. Pick your time slot from our real-time availability grid, hold your slot, pay with bKash or Nagad and send us the transaction ID, and we confirm your booking, usually within 30 minutes. Show up, scan your digital pass, and play.",
       },
       {
         q: "Does Eturf prevent double bookings?",
@@ -48,11 +48,11 @@ const groups: Group[] = [
     items: [
       {
         q: "What payment methods does Eturf support?",
-        a: "Eturf supports bKash, Nagad & Rocket. All payments use 256-bit encryption, and no card details are stored. You receive automatic digital receipts for every booking.",
+        a: "Eturf supports bKash and Nagad. You send the payment and its transaction ID, and we confirm it, usually within 30 minutes. No card details are stored. You receive automatic digital receipts for every booking.",
       },
       {
         q: "Is Eturf free to use for players?",
-        a: "Yes, completely. Players never pay a subscription, booking fee, or service charge — you pay only the venue's listed price. Eturf's 15% commission is charged to venue owners, not players.",
+        a: "Yes, completely. Players never pay a subscription, booking fee, or service charge — you pay only the venue's listed price. Eturf's commission (currently 10%) is charged to venue owners, not players.",
       },
     ],
   },
@@ -78,7 +78,7 @@ const groups: Group[] = [
       },
       {
         q: "How much commission does Eturf charge venue owners?",
-        a: "Eturf charges a flat 15% commission per booking — no listing fees, no software fees, and no cost to join as a Founding Partner. You set your own pricing; Eturf just fills the calendar around it.",
+        a: "Eturf charges a flat commission, currently 10% per booking, — no listing fees, no software fees, and no cost to join as a Founding Partner. You set your own pricing; Eturf just fills the calendar around it.",
       },
     ],
   },

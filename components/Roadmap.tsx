@@ -22,7 +22,7 @@ const phases = [
   {
     phase: "Phase 3",
     title: "Online Payments",
-    desc: "Full bKash, Nagad, and Rocket checkout with automatic receipts and refunds.",
+    desc: "Built-in bKash and Nagad checkout, with automatic receipts and refunds.",
     status: "planned" as const,
   },
   {
@@ -40,7 +40,7 @@ const phases = [
   {
     phase: "Phase 6",
     title: "Community Features",
-    desc: "Player profiles, open matches, and expansion to Chittagong and Sylhet.",
+    desc: "Player profiles, open matches, and expansion to Chittagong and Dhaka.",
     status: "planned" as const,
   },
 ];

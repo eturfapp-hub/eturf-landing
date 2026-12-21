@@ -136,7 +136,7 @@ const sections: LegalSection[] = [
         <div className="space-y-3 pt-2">
           <h3 className="font-display text-base font-semibold text-white/95 print:text-black">4.3 Payment Processors</h3>
           <p className="text-[15px] leading-7 text-muted print:text-black/80">
-            Payment transactions are processed by bKash, Nagad, or other licensed payment gateways. These providers have their own privacy policies governing payment data. We only receive confirmation of successful transactions.
+            Payments are made by bKash or Nagad. These providers have their own privacy policies governing payment data. We receive only the amount and the transaction ID that you send us to confirm your payment.
           </p>
         </div>
 

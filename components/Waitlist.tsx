@@ -7,7 +7,7 @@ import { Badge, PulseDot } from "./ui";
 const benefits = [
   "Priority notification when launch opens in Sylhet",
   "Exclusive early-access updates for our pitch booking solution",
-  "First access to instant slot reservations with priority squads",
+  "First access to fast slot reservations with priority squads",
   "Direct line to the team — your feedback shapes the solution",
 ];
 

@@ -81,17 +81,17 @@ export function JsonLd() {
     operatingSystem: "Web, Android, iOS",
     applicationCategory: "SportsApplication",
     description:
-      "Indoor sports venue booking platform for Bangladesh. Discover verified pitches, check live availability, book instantly, and pay with bKash, Nagad, or Rocket.",
+      "Indoor sports venue booking platform for Bangladesh. Discover verified pitches, check live availability, hold your slot right away, and pay with bKash or Nagad.",
     offers: {
       "@type": "Offer",
       price: "0",
       priceCurrency: "BDT",
-      description: "Free to use for players. Venues pay a 15% platform commission.",
+      description: "Free to use for players. Venues pay a 10% platform commission.",
     },
     featureList: [
       "Real-time venue availability",
-      "Instant booking confirmation",
-      "bKash, Nagad & Rocket payments",
+      "Booking confirmed once your payment is checked",
+      "bKash and Nagad payments",
       "Team management & cost splitting",
       "Digital entry pass",
       "Venue discovery with filters",
@@ -109,7 +109,7 @@ export function JsonLd() {
         name: "How do I book an indoor sports venue on Eturf?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Browse curated, verified facilities near you with intelligent filters for sport, price, and distance. Pick your time slot from our real-time availability grid, confirm your booking with one tap, and pay securely via bKash, Nagad, or Rocket. Show up, scan your digital pass, and play.",
+          text: "Browse curated, verified facilities near you with intelligent filters for sport, price, and distance. Pick your time slot from our real-time availability grid, hold your slot, pay with bKash or Nagad and send us the transaction ID, and we confirm your booking, usually within 30 minutes. Show up, scan your digital pass, and play.",
         },
       },
       {
@@ -117,7 +117,7 @@ export function JsonLd() {
         name: "What payment methods does Eturf support?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Eturf supports bKash, Nagad & Rocket. All payments use 256-bit encryption, and no card details are stored. You receive automatic digital receipts for every booking.",
+          text: "Eturf supports bKash and Nagad. You send the payment and its transaction ID, and we confirm it, usually within 30 minutes. No card details are stored. You receive automatic digital receipts for every booking.",
         },
       },
       {
@@ -125,7 +125,7 @@ export function JsonLd() {
         name: "Is Eturf available in my city?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Eturf is launching first in Sylhet, Bangladesh. Expansion to Chittagong and Sylhet is planned in later phases. Join our waitlist to be notified when we launch in your area.",
+          text: "Eturf is launching first in Sylhet, Bangladesh. Expansion to Chittagong and Dhaka is planned in later phases. Join our waitlist to be notified when we launch in your area.",
         },
       },
       {

@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    "Book indoor sports venues across Bangladesh in seconds. Eturf offers real-time availability, instant booking, bKash & Nagad payments, team management, and verified facility previews. No more phone calls — launching in Sylhet first.",
+    "Book indoor sports venues across Bangladesh in seconds. Eturf offers real-time availability, fast booking, bKash & Nagad payments, team management, and verified facility previews. No more phone calls — launching in Sylhet first.",
 
   keywords: [
     "indoor sports booking Bangladesh",
@@ -96,7 +96,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Eturf — Book Indoor Sports Venues in Bangladesh",
     description:
-      "Find verified indoor sports venues, see real-time availability, and book your slot instantly. bKash, Nagad & roket payments. Launching in Sylhet.",
+      "Find verified indoor sports venues, see real-time availability, and hold your slot right away. bKash and Nagad payments. Launching in Sylhet.",
   },
 };
 

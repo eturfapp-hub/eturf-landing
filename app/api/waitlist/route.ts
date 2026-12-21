@@ -139,7 +139,7 @@ export async function POST(request: Request) {
             <ul style="color: #d4d4d8; font-size: 14px; margin: 0; padding-left: 20px; line-height: 1.6;">
               <li>Priority notification when launch opens in Sylhet</li>
               <li>Exclusive early-access updates for our pitch booking solution</li>
-              <li>First access to instant slot reservations with your squad</li>
+              <li>First access to fast slot reservations with your squad</li>
               <li>Direct line to the team to share feedback & requests</li>
             </ul>
           </div>

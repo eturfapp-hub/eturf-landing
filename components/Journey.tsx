@@ -58,7 +58,7 @@ const steps = [
   {
     num: "03",
     title: "Confirm Booking",
-    desc: "One-tap verification with integrated secure payment gateways — bKash, Nagad, and Rocket.",
+    desc: "Pay with bKash or Nagad, send us the transaction ID, and we confirm your booking.",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6" aria-hidden="true">
         <path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />

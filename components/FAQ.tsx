@@ -7,15 +7,15 @@ import { Badge, ArrowIcon } from "./ui";
 const faqs = [
   {
     q: "How do I book an indoor sports venue on Eturf?",
-    a: "Browse curated, verified facilities near you with intelligent filters for sport, price, and distance. Pick your time slot from our real-time availability grid, confirm your booking with one tap, and pay securely via bKash, Nagad, or Rocket. Show up, scan your digital pass, and play.",
+    a: "Browse curated, verified facilities near you with intelligent filters for sport, price, and distance. Pick your time slot from our real-time availability grid, hold your slot, pay with bKash or Nagad and send us the transaction ID, and we confirm your booking, usually within 30 minutes. Show up, scan your digital pass, and play.",
   },
   {
     q: "What payment methods does Eturf support?",
-    a: "Eturf supports bKash, Nagad & Rocket. All payments use 256-bit encryption, and no card details are stored. You receive automatic digital receipts for every booking.",
+    a: "Eturf supports bKash and Nagad. You send the payment and its transaction ID, and we confirm it, usually within 30 minutes. No card details are stored. You receive automatic digital receipts for every booking.",
   },
   {
     q: "Is Eturf available in my city?",
-    a: "Eturf is launching first in Sylhet, Bangladesh. Expansion to Chittagong and Sylhet is planned in later phases. Join our waitlist to be notified when we launch in your area.",
+    a: "Eturf is launching first in Sylhet, Bangladesh. Expansion to Chittagong and Dhaka is planned in later phases. Join our waitlist to be notified when we launch in your area.",
   },
   {
     q: "Can venue owners list their facility on Eturf?",

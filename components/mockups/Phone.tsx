@@ -255,9 +255,8 @@ export function PaymentScreen() {
       <p className="mt-4 px-5 text-[9px] font-bold uppercase tracking-wider text-white/40">Pay with</p>
       <div className="mt-2 flex flex-col gap-2 px-5">
         {[
-          { name: "bKash", tag: "Instant", active: true, color: "#e2136e" },
-          { name: "Nagad", tag: "Instant", color: "#f6921e" },
-          { name: "Rocket", tag: "Instant", color: "#10b981" },
+          { name: "bKash", tag: "Send ID", active: true, color: "#e2136e" },
+          { name: "Nagad", tag: "Send ID", color: "#f6921e" },
         ].map((m) => (
           <div
             key={m.name}
@@ -276,7 +275,7 @@ export function PaymentScreen() {
         <svg className="h-3 w-3 text-primary" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
         </svg>
-        <p className="text-[8px] text-white/40">256-bit encrypted · No card details stored</p>
+        <p className="text-[8px] text-white/40">No card details stored</p>
       </div>
       <div className="mt-auto px-5 pb-6">
         <div className="rounded-full bg-lime py-3 text-center text-[11px] font-extrabold text-black">

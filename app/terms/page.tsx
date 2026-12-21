@@ -114,14 +114,14 @@ const sections: LegalSection[] = [
             <li>Not initiate chargebacks or disputes in bad faith</li>
           </ul>
           <p className="text-[15px] leading-7 text-muted print:text-black/80 mt-3">
-            A 7% platform fee is included in the total price shown. The remaining 85% is paid to the venue owner.
+            The price shown to you is the booking price. Eturf takes a commission from the venue owner out of that amount (see section 6.3); you pay no extra fee for it.
           </p>
         </div>
 
         <div className="space-y-3 pt-2">
           <h3 className="font-display text-base font-semibold text-white/95 print:text-black">4.3 Payment Expiry</h3>
           <p className="text-[15px] leading-7 text-muted print:text-black/80">
-            After initiating a booking, you have 15 minutes to complete payment. If payment is not completed within this window, the slot will be automatically released and the reservation cancelled. Eturf is not responsible for slots becoming unavailable due to payment timeout.
+            After initiating a booking, your slot is held for the payment time shown at checkout. If payment is not completed within that time, the slot will be automatically released and the reservation cancelled. Eturf is not responsible for slots becoming unavailable due to payment timeout.
           </p>
         </div>
 
@@ -131,13 +131,12 @@ const sections: LegalSection[] = [
             Cancellation and refund policies are as follows:
           </p>
           <ul className="list-disc pl-5 space-y-2.5 text-[15px] leading-7 text-muted print:text-black/80">
-            <li>Cancellations made more than 24 hours before the booking start time: full refund</li>
-            <li>Cancellations made 12&ndash;24 hours before: 50% refund</li>
-            <li>Cancellations made less than 12 hours before: no refund</li>
-            <li>If a venue cancels your booking: full refund within 5&ndash;7 business days</li>
+            <li>Cancellations made more than 24 hours before the booking start time: full refund of the amount you paid online</li>
+            <li>Cancellations made within 24 hours of the booking start time: no refund</li>
+            <li>If the venue or Eturf cancels your booking: full refund of the amount you paid online</li>
           </ul>
           <p className="text-[15px] leading-7 text-muted print:text-black/80 mt-3">
-            Refunds are processed to the original payment method. Processing time depends on your payment provider.
+            Refunds are sent by Eturf to the bKash or Nagad number you paid from, and we record the transaction. If you have not received a refund you are owed, contact support with your booking ID.
           </p>
         </div>
       </div>
@@ -199,7 +198,7 @@ const sections: LegalSection[] = [
         <div className="space-y-3 pt-2">
           <h3 className="font-display text-base font-semibold text-white/95 print:text-black">6.3 Platform Commission</h3>
           <p className="text-[15px] leading-7 text-muted print:text-black/80">
-            Eturf charges a 7% platform fee on each booking. The venue owner receives 85% of the booking amount. Payouts are processed according to the payout schedule in your Owner Dashboard.
+            Eturf charges a platform commission on each booking, currently 10% of the booking amount, which is deducted from the amount paid to the venue owner. Eturf may change the rate; a change applies only to bookings made after it. Payouts are processed according to the payout schedule in your Owner Dashboard.
           </p>
         </div>
       </div>

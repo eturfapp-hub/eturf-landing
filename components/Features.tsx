@@ -49,11 +49,11 @@ const features: Feature[] = [
   },
   {
     id: "booking",
-    eyebrow: "Instant Booking",
-    title: "Confirmed in one tap, not one afternoon",
-    desc: "Pick your slot and lock it in instantly. Your whole squad gets the confirmation, and your digital pass is ready at the venue gate — no calls, no deposits over bKash to a stranger.",
+    eyebrow: "Quick Booking",
+    title: "Slot held at once, confirmed fast",
+    desc: "Pick your slot and we hold it for you right away. Your whole squad gets the confirmation as soon as your payment is checked, and your digital pass is ready at the venue gate — no calls, no back-and-forth.",
     points: [
-      "One-tap confirmation with instant squad notifications",
+      "Squad notified as soon as your booking is confirmed",
       "Digital entry pass — scan and play",
       "Free cancellation windows, clearly stated",
     ],
@@ -62,12 +62,12 @@ const features: Feature[] = [
   },
   {
     id: "payments",
-    eyebrow: "Secure Payments",
+    eyebrow: "Simple Payments",
     title: "Pay the way Bangladesh pays",
-    desc: "Integrated bKash, Nagad, and rocket payments with bank-grade encryption. Money goes through the platform — protected, receipted, and refundable by policy. Never to a random personal number again.",
+    desc: "Pay with bKash or Nagad and send us the transaction ID. We check it, confirm your booking, and send a receipt. Refunds follow our cancellation policy, which is stated before you pay.",
     points: [
-      "bKash, Nagad & rocket built in",
-      "256-bit encryption — no card details stored",
+      "bKash and Nagad, with your transaction ID",
+      "No card details stored",
       "Automatic digital receipts for every booking",
     ],
     screen: <PaymentScreen />,
