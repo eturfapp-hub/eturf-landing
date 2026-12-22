@@ -27,15 +27,15 @@ const groups: Group[] = [
     items: [
       {
         q: "How do I book an indoor sports venue on Eturf?",
-        a: "Browse curated, verified facilities near you with intelligent filters for sport, price, and distance. Pick your time slot from our real-time availability grid, hold your slot, pay with bKash or Nagad and send us the transaction ID, and we confirm your booking, usually within 30 minutes. Show up, scan your digital pass, and play.",
+        a: "Browse curated, verified facilities near you with intelligent filters for sport, price, and distance. Pick your time slot from our real-time availability grid, hold your slot, pay with bKash or Nagad and send us the transaction ID, and we confirm your booking, usually within 30 minutes. Show up, give your booking code at the venue, and play.",
       },
       {
         q: "Does Eturf prevent double bookings?",
-        a: "Yes. Our live availability engine syncs every court, every slot, every second. Slots are locked the moment someone confirms — zero conflicts, no double bookings, and no awkward turn-aways at the gate.",
+        a: "Yes. Our live availability grid shows every court and slot as it stands. A slot is held for you the moment you start a booking, so two people cannot book the same slot, and you avoid awkward turn-aways at the gate.",
       },
       {
         q: "Can I cancel or reschedule a booking?",
-        a: "Yes. Each venue sets its own cancellation window, shown clearly on the booking screen before you pay — no hidden fine print. Cancel inside that window for a full refund to your original payment method.",
+        a: "Yes. Cancel more than 24 hours before kick-off for a full refund. Closer than that, you are refunded only if the slot is booked again by another player, less a small cancellation fee. The rule is shown before you pay, and our support team handles refunds.",
       },
       {
         q: "What sports can I book through Eturf?",

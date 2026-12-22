@@ -229,13 +229,13 @@ export function BookingScreen() {
             ))}
           </div>
         </div>
-        {/* digital pass QR */}
+        {/* booking code (decorative) */}
         <div className="mt-4 grid grid-cols-7 gap-[3px] rounded-xl bg-white p-2.5">
           {[1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1].map((on, i) => (
             <span key={i} className={`h-[5px] w-[5px] rounded-[1px] ${on ? "bg-black" : "bg-transparent"}`} />
           ))}
         </div>
-        <p className="mt-2 text-[8px] uppercase tracking-widest text-white/35">Scan at venue gate</p>
+        <p className="mt-2 text-[8px] uppercase tracking-widest text-white/35">Show code at venue</p>
       </div>
     </>
   );
