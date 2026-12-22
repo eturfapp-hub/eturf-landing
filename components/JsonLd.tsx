@@ -67,7 +67,7 @@ export function JsonLd() {
     alternateName: "Eturf",
     url: BASE_URL,
     description:
-      "Book indoor sports venues in Bangladesh — futsal, cricket, badminton, and more. Real-time availability, secure payments, zero double bookings.",
+      "Book indoor sports venues in Bangladesh — futsal, cricket, badminton, and more. Real-time availability, secure payments, built to prevent double bookings.",
     publisher: {
       "@type": "Organization",
       name: "Eturf",
@@ -93,7 +93,7 @@ export function JsonLd() {
       "Booking confirmed once your payment is checked",
       "bKash and Nagad payments",
       "Team management & cost splitting",
-      "Digital entry pass",
+      "Booking code for check-in at the venue",
       "Venue discovery with filters",
       "Verified facility previews",
     ],
@@ -109,7 +109,7 @@ export function JsonLd() {
         name: "How do I book an indoor sports venue on Eturf?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Browse curated, verified facilities near you with intelligent filters for sport, price, and distance. Pick your time slot from our real-time availability grid, hold your slot, pay with bKash or Nagad and send us the transaction ID, and we confirm your booking, usually within 30 minutes. Show up, scan your digital pass, and play.",
+          text: "Browse curated, verified facilities near you with intelligent filters for sport, price, and distance. Pick your time slot from our real-time availability grid, hold your slot, pay with bKash or Nagad and send us the transaction ID, and we confirm your booking, usually within 30 minutes. Show up, give your booking code at the venue, and play.",
         },
       },
       {
@@ -141,7 +141,7 @@ export function JsonLd() {
         name: "Does Eturf prevent double bookings?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes. Our live availability engine syncs every court, every slot, every second. Slots are locked the moment someone confirms — zero conflicts, no double bookings, and no awkward turn-aways at the gate.",
+          text: "Yes. Our live availability grid shows every court and slot as it stands. A slot is held for you the moment you start a booking, so two people cannot book the same slot, and you avoid awkward turn-aways at the gate.",
         },
       },
     ],

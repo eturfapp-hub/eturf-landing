@@ -14,6 +14,9 @@ const FORBIDDEN = [
   [/Chittagong and Sylhet/i, 'Sylhet is the launch city'],
   [/payment gateways?/i, 'there is no payment gateway at the pilot'],
   [/one[- ]tap/i, 'confirmation is not one tap'],
+  [/digital (entry )?pass|scan your|scan and play/i, 'there is no scannable pass; venues check in from their own app'],
+  [/zero (double|conflicts)|every second/i, 'absolute booking promises we cannot guarantee'],
+  [/each venue sets its own cancellation/i, 'the cancellation window is one platform rule (24 hours)'],
 ];
 
 function files(dir) {
