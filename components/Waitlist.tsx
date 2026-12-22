@@ -17,6 +17,7 @@ export function Waitlist() {
     email: "",
     role: "player",
     phone: "",
+    consent: false,
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -109,7 +110,7 @@ export function Waitlist() {
                   <button
                     onClick={() => {
                       setSubmitted(false);
-                      setFormData({ name: "", email: "", role: "player", phone: "" });
+                      setFormData({ name: "", email: "", role: "player", phone: "", consent: false });
                     }}
                     className="mt-6 text-xs text-lime underline hover:text-white transition-colors"
                   >
@@ -188,9 +189,25 @@ export function Waitlist() {
                         <option value="both">Both</option>
                       </select>
                     </div>
+                    <div className="flex items-start gap-3">
+                      <input
+                        id="wl-consent"
+                        name="consent"
+                        type="checkbox"
+                        required
+                        checked={formData.consent}
+                        onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
+                        className="mt-1 h-5 w-5 shrink-0 accent-[#ccff00]"
+                      />
+                      <label htmlFor="wl-consent" className="text-[13px] leading-6 text-white/60">
+                        I agree to the{" "}
+                        <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-lime underline hover:text-white">Privacy Policy</a>
+                        {" "}and to being contacted by eTurf about the launch.
+                      </label>
+                    </div>
                     <button
                       type="submit"
-                      disabled={isSubmitting}
+                      disabled={isSubmitting || !formData.consent}
                       className="mt-2 flex items-center justify-center rounded-full bg-lime py-4 font-display text-base font-extrabold text-on-lime transition-all duration-300 glow-lime hover:brightness-110 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {isSubmitting ? (

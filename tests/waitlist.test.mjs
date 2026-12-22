@@ -3,17 +3,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { escapeHtml, parseWaitlist, createRateLimiter } from '../lib/waitlist.ts';
 
-const ok = (o = {}) => ({ name: 'Rafi Ahmed', email: 'Rafi@Example.com ', role: 'player', phone: '01712345678', ...o });
+const ok = (o = {}) => ({ name: 'Rafi Ahmed', email: 'Rafi@Example.com ', role: 'player', phone: '01712345678', consent: true, ...o });
 
 test('a normal sign-up is accepted and tidied (spaces trimmed, email lower-cased)', () => {
   const r = parseWaitlist(ok({ name: '  Rafi   Ahmed ' }));
   assert.equal(r.ok, true);
-  assert.deepEqual(r.value, { name: 'Rafi Ahmed', email: 'rafi@example.com', role: 'player', phone: '01712345678' });
+  assert.deepEqual(r.value, { name: 'Rafi Ahmed', email: 'rafi@example.com', role: 'player', phone: '01712345678', consent: true });
 });
 
 test('phone is optional; role defaults to player; the three real roles work', () => {
   assert.equal(parseWaitlist(ok({ phone: '' })).value.phone, '');
-  assert.equal(parseWaitlist({ name: 'A B', email: 'a@b.co' }).value.role, 'player');
+  assert.equal(parseWaitlist({ name: 'A B', email: 'a@b.co', consent: true }).value.role, 'player');
   for (const role of ['player', 'owner', 'both']) assert.equal(parseWaitlist(ok({ role })).ok, true, role);
   for (const phone of ['+8801712345678', '01712-345678', '01712 345 678']) assert.equal(parseWaitlist(ok({ phone })).ok, true, phone);
 });
@@ -59,4 +59,27 @@ test('rate limiter: five tries, then refused until the window passes; each addre
   assert.equal(allow('2.2.2.2'), true, 'another address is not affected');
   now += 599_000; assert.equal(allow('1.1.1.1'), false, 'still inside the window');
   now += 2_000; assert.equal(allow('1.1.1.1'), true, 'the window has passed');
+});
+
+test('ET-132: a sign-up without agreement is refused; only the boolean true counts', () => {
+  const refusal = 'Please agree to the Privacy Policy so we can contact you about the launch.';
+  for (const consent of [undefined, false, 'true', 'yes', 1, null, {}, []]) {
+    const r = parseWaitlist(ok({ consent }));
+    assert.equal(r.ok, false, JSON.stringify(consent));
+    assert.equal(r.message, refusal);
+  }
+  const noField = ok();
+  delete noField.consent;
+  assert.equal(parseWaitlist(noField).ok, false, 'a missing consent field is a refusal');
+  assert.equal(parseWaitlist(ok({ consent: true })).value.consent, true);
+});
+
+test('ET-132: the form has a required tickbox linked to the Privacy Policy and the button needs it', async () => {
+  const fs = await import('node:fs');
+  const form = fs.readFileSync(new URL('../components/Waitlist.tsx', import.meta.url), 'utf8');
+  assert.match(form, /id="wl-consent"[\s\S]*?type="checkbox"[\s\S]*?required/);
+  assert.match(form, /href="\/privacy"/);
+  assert.match(form, /disabled=\{isSubmitting \|\| !formData\.consent\}/);
+  const route = fs.readFileSync(new URL('../app/api/waitlist/route.ts', import.meta.url), 'utf8');
+  assert.match(route, /Agreed to Privacy Policy and contact: yes/);
 });

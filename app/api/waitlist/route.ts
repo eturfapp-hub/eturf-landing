@@ -106,6 +106,10 @@ export async function POST(request: Request) {
               <td style="padding: 8px 0;">${h.phone}</td>
             </tr>
             <tr>
+              <td style="padding: 8px 0; color: #a1a1aa;"><strong>Consent:</strong></td>
+              <td style="padding: 8px 0;">Agreed to the Privacy Policy and to be contacted about the launch</td>
+            </tr>
+            <tr>
               <td style="padding: 8px 0; color: #a1a1aa;"><strong>Timestamp:</strong></td>
               <td style="padding: 8px 0;">${new Date().toLocaleString("en-US", { timeZone: "Asia/Dhaka" })} (BDT)</td>
             </tr>
@@ -160,7 +164,7 @@ export async function POST(request: Request) {
 
     // Always log lead to server output first so lead data is preserved
     console.log(
-      `[Waitlist Lead Recorded]: Name: ${cleanedName}, Email: ${cleanedEmail}, Role: ${cleanedRole}, Phone: ${cleanedPhone}`
+      `[Waitlist Lead Recorded]: Name: ${cleanedName}, Email: ${cleanedEmail}, Role: ${cleanedRole}, Phone: ${cleanedPhone}, Agreed to Privacy Policy and contact: yes, at ${new Date().toISOString()}`
     );
 
     // Send both emails in parallel

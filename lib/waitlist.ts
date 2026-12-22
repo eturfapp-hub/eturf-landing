@@ -3,7 +3,7 @@
 export const ROLES = ['player', 'owner', 'both'] as const;
 export type WaitlistRole = (typeof ROLES)[number];
 
-export type WaitlistEntry = { name: string; email: string; role: WaitlistRole; phone: string };
+export type WaitlistEntry = { name: string; email: string; role: WaitlistRole; phone: string; consent: true };
 export type ParseResult = { ok: true; value: WaitlistEntry } | { ok: false; message: string };
 
 const MAX_NAME = 100;
@@ -44,7 +44,10 @@ export function parseWaitlist(body: unknown): ParseResult {
   if (b.phone !== undefined && typeof b.phone !== 'string') return { ok: false, message: 'Please provide a valid phone number.' };
   if (phoneRaw && !PHONE.test(phoneRaw)) return { ok: false, message: 'Please provide a valid phone number.' };
 
-  return { ok: true, value: { name, email, role: role as WaitlistRole, phone: phoneRaw } };
+  // ET-132: no agreement, no entry. Only the boolean true counts: "true", 1 or a missing value are all refusals.
+  if (b.consent !== true) return { ok: false, message: 'Please agree to the Privacy Policy so we can contact you about the launch.' };
+
+  return { ok: true, value: { name, email, role: role as WaitlistRole, phone: phoneRaw, consent: true } };
 }
 
 /** A small per-key limiter: at most `max` tries in each `windowMs`. Kept in memory, so on a serverless host it is a brake, not a wall. */
