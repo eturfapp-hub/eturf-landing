@@ -11,6 +11,12 @@
  *   - Gradle tasks that start a hidden node process
  *   - an extensionless `init` / `service` file at the repo root or android/
  *
+ * In source files it also flags, whatever the line length:
+ *   - code pushed off-screen behind a run of spaces (the vite.config.ts loader
+ *     was 1,458 characters, under the long-line limit)
+ *   - a single very long line
+ *   - a build config file (*.config.*, .*rc.js) that runs text as code
+ *
  * Usage: node scripts/check-hidden-payload.cjs [--all]   (default: git ls-files)
  */
 const { execFileSync } = require('node:child_process');
@@ -19,7 +25,12 @@ const path = require('node:path');
 
 const MAX_LINE = 1500;
 const SPACE_RUN = /\S[ \t]{60,}\S/;
-const TEXT_EXT = /\.(js|mjs|cjs|jsx|ts|tsx|json|gradle|kts|java|kt|py|sh|ps1|bat|cmd|yml|yaml|toml|cfg|conf|env|html|css|scss|md|txt)$/i;
+const MAX_CODE_LINE = 3000;
+const CODE_SPACE_RUN = /\S[ \t]{120,}\S/;
+const CODE_EXT = /\.(js|mjs|cjs|jsx|ts|mts|cts|tsx|gradle|kts|java|kt|py|sh|ps1|bat|cmd)$/i;
+const CONFIG_FILE = /(\.config|rc)\.[cm]?[jt]s$/i;
+const RUNS_TEXT_AS_CODE = /\beval\s*[()]|\bnew\s+Function\s*\(|\batob\s*\(|\bfromCharCode\b/;
+const TEXT_EXT = /\.(js|mjs|cjs|jsx|ts|mts|cts|tsx|json|gradle|kts|java|kt|py|sh|ps1|bat|cmd|yml|yaml|toml|cfg|conf|env|html|css|scss|md|txt)$/i;
 const SKIP = [
   /(^|\/)(package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?)$/,
   /\.min\.(js|mjs|css)$/i,
@@ -66,6 +77,7 @@ for (const f of files()) {
   try { text = fs.readFileSync(f, 'utf8'); } catch { continue; }
   if (text.includes('\u0000')) continue;
 
+  const isCode = CODE_EXT.test(f);
   const lines = text.split(/\r?\n/);
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i];
@@ -73,6 +85,17 @@ for (const f of files()) {
       add(`${f}:${i + 1}`, `very long line (${l.length} chars) hidden behind a run of spaces`);
       break;
     }
+    if (isCode && CODE_SPACE_RUN.test(l)) {
+      add(`${f}:${i + 1}`, `code pushed off-screen behind a run of spaces (${l.length} chars)`);
+      break;
+    }
+    if (isCode && l.length >= MAX_CODE_LINE) {
+      add(`${f}:${i + 1}`, `very long line (${l.length} chars) in a source file`);
+      break;
+    }
+  }
+  if (CONFIG_FILE.test(base) && RUNS_TEXT_AS_CODE.test(text)) {
+    add(f, 'build config file runs text as code (eval, new Function, atob or fromCharCode)');
   }
   if (base === 'package.json') {
     try {
